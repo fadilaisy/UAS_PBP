@@ -6,7 +6,7 @@
 // ============================================================
 
 const express = require('express');
-const session = require('express-session');
+const cookieSession = require('cookie-session');
 const path = require('path');
 const crypto = require('crypto');
 
@@ -36,11 +36,21 @@ app.use('/vendor/chart.js', express.static(path.join(__dirname, 'node_modules/ch
 app.use(express.urlencoded({ extended: true }));
 
 // ---------- 4. Session (untuk menyimpan status login & bahasa) ----------
-app.use(session({
-  secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
-  resave: false,
-  saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 8 } // 8 jam
+// Data session disimpan di cookie browser yang DITANDATANGANI (tidak bisa
+// dipalsukan). Dengan begitu login tetap berlaku walaupun hosting seperti
+// Vercel menjalankan aplikasi di beberapa server sekaligus.
+// SESSION_SECRET sebaiknya diisi di pengaturan hosting (Environment Variables).
+let sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret) {
+  sessionSecret = IS_VERCEL ? 'student-portfolio-demo-secret' : crypto.randomBytes(32).toString('hex');
+  if (IS_VERCEL) console.warn('PERINGATAN: SESSION_SECRET belum diisi di Environment Variables Vercel.');
+}
+app.use(cookieSession({
+  name: 'session',
+  keys: [sessionSecret],
+  httpOnly: true,
+  sameSite: 'lax',
+  maxAge: 1000 * 60 * 60 * 8 // 8 jam
 }));
 
 // ---------- 4b. Data contoh otomatis di Vercel ----------
@@ -57,6 +67,11 @@ app.use(i18n);
 
 // ---------- 6. Data yang selalu tersedia di semua halaman ----------
 app.use((req, res, next) => {
+  // Kalau akun di session sudah tidak ada di database (misalnya data di
+  // Vercel ter-reset), anggap pengguna belum login.
+  if (req.session.user && !db.prepare('SELECT 1 FROM users WHERE id = ?').get(req.session.user.id)) {
+    delete req.session.user;
+  }
   res.locals.user = req.session.user || null;
   res.locals.C = constants;
   res.locals.currentPath = req.path;

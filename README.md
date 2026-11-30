@@ -22,6 +22,9 @@ Fakultas Sains dan Teknologi. Proyek Akhir Mata Kuliah **Pemrograman Berbasis Pl
 
 Panduan lengkap langkah demi langkah ada di folder `docs/` (Modul Tutorial, format DOCX dan PDF).
 
+Mau dibantu AI (ChatGPT/Gemini/Claude) untuk mengubah atau menambah fitur? Lampirkan file-file di folder
+`ai-context/` ke percakapan AI — mulai dari `ai-context/README.md`.
+
 ## Akun demo (setelah `npm run seed`)
 
 | Peran     | Email                | Kata sandi     |
@@ -62,5 +65,6 @@ student-portfolio/
 ├── views/                 # halaman EJS
 ├── public/                # CSS, JavaScript, gambar
 ├── uploads/               # file yang di-upload pengguna
-└── docs/                  # modul tutorial (DOCX & PDF)
+├── docs/                  # modul tutorial (DOCX & PDF)
+└── ai-context/            # konteks proyek untuk asisten AI (lihat ai-context/README.md)
 ```

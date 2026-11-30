@@ -47,21 +47,38 @@ function fakeDriver(dir) {
 
 function blobDriver() {
   const blob = require('@vercel/blob');
+  // ETag bisa datang dengan atau tanpa tanda kutip; samakan formatnya
+  const norm = (e) => String(e || '').replace(/^W\//, '').replace(/^"|"$/g, '');
   return {
     async get(key, { ifNoneMatch } = {}) {
-      const r = await blob.get(key, { access: 'private', useCache: false, ifNoneMatch });
+      const r = await blob.get(key, {
+        access: 'private', useCache: false, ifNoneMatch: ifNoneMatch ? '"' + ifNoneMatch + '"' : undefined
+      });
       if (!r) return null;
       if (r.statusCode === 304) return { notModified: true };
       const buffer = Buffer.from(await new Response(r.stream).arrayBuffer());
-      return { buffer, etag: r.blob.etag };
+      return { buffer, etag: norm(r.blob.etag) };
     },
     async put(key, buffer, { ifMatch } = {}) {
+      let current = null;
+      if (ifMatch) {
+        // Cek dulu apakah server lain sudah menyimpan versi yang lebih baru
+        current = await blob.head(key).catch((err) => {
+          if (err instanceof blob.BlobNotFoundError) return null;
+          throw err;
+        });
+        if (current && norm(current.etag) !== ifMatch) {
+          const err = new Error('precondition failed'); err.conflict = true;
+          console.error('Versi berbeda:', ifMatch, '!=', norm(current.etag));
+          throw err;
+        }
+      }
       try {
         const r = await blob.put(key, buffer, {
-          access: 'private', addRandomSuffix: false, allowOverwrite: true, ifMatch,
-          contentType: 'application/octet-stream'
+          access: 'private', addRandomSuffix: false, allowOverwrite: true,
+          ifMatch: current ? current.etag : undefined, contentType: 'application/octet-stream'
         });
-        return { etag: r.etag };
+        return { etag: norm(r.etag) };
       } catch (err) {
         if (err instanceof blob.BlobPreconditionFailedError) err.conflict = true;
         throw err;

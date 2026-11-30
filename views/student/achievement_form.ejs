@@ -1,0 +1,68 @@
+<%- include('../partials/header') %>
+<% const isEdit = !!item.id; %>
+<h1><%= title %></h1>
+<% if (isEdit && item.status !== 'pending') { %><div class="alert alert-info"><%= t('achievement.editWarning') %></div><% } %>
+<% if (typeof error !== 'undefined') { %><div class="alert alert-error"><%= error %></div><% } %>
+
+<form class="card" method="POST" enctype="multipart/form-data"
+      action="<%= isEdit ? '/me/achievements/' + item.id : '/me/achievements' %>">
+  <label><%= t('achievement.title') %> *
+    <input type="text" name="title" value="<%= item.title || '' %>" required>
+  </label>
+  <div class="grid-2">
+    <label><%= t('achievement.category') %> *
+      <select name="category" required>
+        <option value=""><%= t('form.choose') %></option>
+        <% C.CATEGORIES.forEach(c => { %><option value="<%= c %>" <%= item.category === c ? 'selected' : '' %>><%= t('cat.' + c) %></option><% }) %>
+      </select>
+    </label>
+    <label><%= t('achievement.level') %> *
+      <select name="level" required>
+        <option value=""><%= t('form.choose') %></option>
+        <% C.LEVELS.forEach(l => { %><option value="<%= l %>" <%= item.level === l ? 'selected' : '' %>><%= t('level.' + l) %></option><% }) %>
+      </select>
+    </label>
+    <label><%= t('achievement.organizer') %> *
+      <input type="text" name="organizer" value="<%= item.organizer || '' %>" required>
+    </label>
+    <label><%= t('achievement.date') %> *
+      <input type="date" name="event_date" value="<%= item.event_date || '' %>" required>
+    </label>
+  </div>
+  <label><%= t('achievement.rank') %>
+    <input type="text" name="rank" value="<%= item.rank || '' %>" placeholder="<%= t('achievement.rankHint') %>">
+  </label>
+  <label><%= t('achievement.description') %>
+    <textarea name="description" rows="3"><%= item.description || '' %></textarea>
+  </label>
+  <label><%= t('achievement.document') %> <%= isEdit ? '' : '*' %>
+    <input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png" <%= isEdit ? '' : 'required' %>>
+    <small class="muted"><%= t('achievement.documentHint') %> <%= isEdit ? t('achievement.documentKeep') : '' %></small>
+  </label>
+  <% if (isEdit && item.document) { %><p><%- include('../partials/file_link', { file: item.document }) %></p><% } %>
+  <label><%= t('achievement.photos') %>
+    <input type="file" name="photos" accept=".jpg,.jpeg,.png" multiple>
+    <small class="muted"><%= t('achievement.photosHint') %></small>
+  </label>
+  <div class="actions">
+    <button class="btn" type="submit"><%= t('form.save') %></button>
+    <a href="/me/achievements" class="btn btn-outline"><%= t('form.cancel') %></a>
+  </div>
+</form>
+
+<% if (isEdit && photos.length) { %>
+  <section class="card">
+    <h3><%= t('achievement.photos') %></h3>
+    <div class="photo-row">
+      <% photos.forEach(p => { %>
+        <div class="photo-box">
+          <img src="/uploads/<%= p.file %>" class="thumb" alt="foto">
+          <form method="POST" action="/me/achievements/<%= item.id %>/photos/<%= p.id %>/delete" data-confirm="<%= t('common.confirmDelete') %>">
+            <button class="btn btn-sm btn-danger" type="submit">✕</button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+<% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,130 @@
+{
+  "app": {
+    "name": "Portofolio Prestasi Mahasiswa",
+    "tagline": "Catat, kelola, dan tampilkan prestasi akademik maupun nonakademik mahasiswa Fakultas Sains dan Teknologi dalam satu tempat.",
+    "footer": "Student Achievement & Portfolio System - Fakultas Sains dan Teknologi"
+  },
+  "menu": {
+    "home": "Beranda", "search": "Cari Prestasi", "ranking": "Ranking", "dashboard": "Dashboard",
+    "profile": "Profil Saya", "achievements": "Prestasi", "organizations": "Organisasi",
+    "trainings": "Pelatihan & Seminar", "notifications": "Notifikasi", "bookmarks": "Bookmark",
+    "activity": "Riwayat Aktivitas", "students": "Data Mahasiswa", "verification": "Verifikasi Prestasi",
+    "report": "Laporan", "myPortfolio": "Portofolio Saya", "logout": "Keluar", "menu": "Menu"
+  },
+  "auth": {
+    "login": "Masuk", "register": "Daftar", "email": "Email", "password": "Kata Sandi",
+    "passwordConfirm": "Ulangi Kata Sandi", "noAccount": "Belum punya akun?", "haveAccount": "Sudah punya akun?",
+    "invalid": "Email atau kata sandi salah.", "welcome": "Selamat datang, {name}!",
+    "registered": "Pendaftaran berhasil. Silakan masuk.", "emailInvalid": "Format email tidak valid.",
+    "passwordShort": "Kata sandi minimal 6 karakter.", "passwordMismatch": "Konfirmasi kata sandi tidak sama.",
+    "emailTaken": "Email sudah terdaftar.", "nimTaken": "NIM sudah terdaftar.",
+    "changePassword": "Ganti Kata Sandi", "oldPassword": "Kata Sandi Lama", "newPassword": "Kata Sandi Baru",
+    "oldWrong": "Kata sandi lama salah.", "passwordChanged": "Kata sandi berhasil diganti.",
+    "demo": "Akun demo", "registerInfo": "Pendaftaran ini khusus untuk mahasiswa."
+  },
+  "student": {
+    "name": "Nama Lengkap", "nim": "NIM", "prodi": "Program Studi", "faculty": "Fakultas",
+    "angkatan": "Angkatan", "gender": "Jenis Kelamin", "male": "Laki-laki", "female": "Perempuan",
+    "birthDate": "Tanggal Lahir", "phone": "No. HP", "address": "Alamat", "bio": "Tentang Saya",
+    "linkedin": "Link LinkedIn / Website", "photo": "Foto Profil", "deletePhoto": "Hapus Foto",
+    "add": "Tambah Mahasiswa", "edit": "Edit Mahasiswa", "passwordHint": "Kosongkan jika tidak ingin mengganti kata sandi.",
+    "verifiedCount": "Prestasi Terverifikasi"
+  },
+  "achievement": {
+    "add": "Tambah Prestasi", "edit": "Edit Prestasi", "title": "Nama Prestasi / Kegiatan",
+    "category": "Kategori", "level": "Tingkat", "organizer": "Penyelenggara", "date": "Tanggal Kegiatan",
+    "year": "Tahun", "rank": "Peringkat / Hasil", "rankHint": "Contoh: Juara 1, Finalis, Peserta, Penulis Utama",
+    "description": "Deskripsi", "document": "Dokumen Bukti (Sertifikat / Piagam)",
+    "documentHint": "Format PDF, JPG, atau PNG. Maksimal 5 MB.", "documentKeep": "Kosongkan jika tidak ingin mengganti dokumen.",
+    "documentRequired": "Dokumen bukti wajib di-upload.", "photos": "Foto Dokumentasi Kegiatan",
+    "photosHint": "Boleh lebih dari satu (maks. 5 foto), format JPG/PNG.", "viewDocument": "Lihat Dokumen",
+    "submitted": "Prestasi tersimpan dan menunggu verifikasi admin.",
+    "resubmitted": "Perubahan tersimpan. Prestasi kembali menunggu verifikasi admin.",
+    "editWarning": "Setelah diedit, status prestasi akan kembali menjadi \"Menunggu Verifikasi\".",
+    "adminNote": "Catatan Admin", "history": "Riwayat Perubahan", "latest": "Prestasi Terbaru", "student": "Mahasiswa"
+  },
+  "org": {
+    "add": "Tambah Organisasi", "edit": "Edit Organisasi", "name": "Nama Organisasi", "position": "Jabatan",
+    "start": "Mulai", "end": "Selesai", "endHint": "Kosongkan jika masih aktif.", "period": "Periode",
+    "present": "sekarang", "description": "Deskripsi Kegiatan"
+  },
+  "training": {
+    "add": "Tambah Pelatihan/Seminar", "edit": "Edit Pelatihan/Seminar", "name": "Nama Kegiatan", "type": "Jenis",
+    "organizer": "Penyelenggara", "date": "Tanggal Pelaksanaan", "certificate": "Sertifikat Keikutsertaan",
+    "pelatihan": "Pelatihan", "seminar": "Seminar", "workshop": "Workshop", "webinar": "Webinar"
+  },
+  "cat": {
+    "akademik": "Akademik", "nonakademik": "Nonakademik", "penelitian": "Penelitian", "kompetisi": "Kompetisi",
+    "organisasi": "Organisasi", "pelatihan": "Pelatihan", "pengabdian": "Pengabdian Masyarakat"
+  },
+  "level": {
+    "internasional": "Internasional", "nasional": "Nasional", "provinsi": "Provinsi",
+    "kabupaten": "Kabupaten/Kota", "universitas": "Universitas", "fakultas": "Fakultas"
+  },
+  "status": {
+    "pending": "Menunggu Verifikasi", "verified": "Terverifikasi", "rejected": "Ditolak"
+  },
+  "verify": {
+    "verify": "Verifikasi", "reject": "Tolak", "note": "Catatan untuk mahasiswa",
+    "noteHint": "Wajib diisi jika menolak, misal: dokumen tidak terbaca.",
+    "noteRequired": "Catatan wajib diisi jika prestasi ditolak.", "verifiedOk": "Prestasi berhasil diverifikasi.",
+    "rejectedOk": "Prestasi ditolak dan mahasiswa sudah diberi notifikasi.", "by": "Diverifikasi oleh",
+    "decision": "Keputusan Verifikasi", "waiting": "Menunggu verifikasi"
+  },
+  "notif": {
+    "verified": "Prestasi \"{title}\" telah DIVERIFIKASI oleh admin.",
+    "rejected": "Prestasi \"{title}\" DITOLAK oleh admin.", "empty": "Belum ada notifikasi.", "open": "Buka"
+  },
+  "bookmark": {
+    "add": "Simpan ke Bookmark", "remove": "Hapus dari Bookmark", "added": "Portofolio disimpan ke bookmark.",
+    "removed": "Portofolio dihapus dari bookmark.", "empty": "Belum ada portofolio yang disimpan."
+  },
+  "portfolio": {
+    "view": "Lihat Portofolio", "download": "Download PDF", "print": "Cetak", "scan": "Pindai untuk membuka portofolio ini",
+    "generated": "Dicetak dari Student Achievement & Portfolio System pada", "share": "Bagikan tautan",
+    "empty": "Belum ada prestasi yang terverifikasi."
+  },
+  "dashboard": {
+    "totalStudents": "Jumlah Mahasiswa", "totalAchievements": "Total Prestasi", "byCategory": "Prestasi per Kategori",
+    "byYear": "Prestasi per Tahun", "byProdi": "Mahasiswa per Program Studi", "needVerify": "Perlu Diverifikasi",
+    "seeAll": "Lihat semua", "quick": "Aksi Cepat", "recent": "Aktivitas Prestasi Terakhir",
+    "verifiedOnly": "Hanya prestasi terverifikasi", "topStudents": "Mahasiswa Berprestasi"
+  },
+  "report": {
+    "title": "Laporan Prestasi Mahasiswa", "from": "Dari Tanggal", "to": "Sampai Tanggal", "all": "Semua",
+    "show": "Tampilkan", "excel": "Ekspor Excel", "print": "Cetak Laporan", "summary": "Ringkasan per Kategori",
+    "total": "Total", "period": "Periode", "printedAt": "Dicetak pada"
+  },
+  "activity": {
+    "create": "menambah", "update": "mengubah", "delete": "menghapus", "verify": "memverifikasi", "reject": "menolak",
+    "achievement": "prestasi", "organization": "organisasi", "training": "pelatihan", "profile": "profil",
+    "student": "data mahasiswa", "account": "akun", "password": "kata sandi", "user": "Pengguna", "action": "Aksi",
+    "time": "Waktu", "entity": "Jenis Data"
+  },
+  "ranking": {
+    "title": "Ranking Mahasiswa Berprestasi", "desc": "Diurutkan berdasarkan jumlah prestasi yang sudah terverifikasi.",
+    "pos": "Peringkat", "total": "Jumlah Prestasi", "intl": "Internasional", "national": "Nasional"
+  },
+  "search": {
+    "keyword": "Kata kunci (nama, NIM, judul, penyelenggara)", "results": "{n} prestasi ditemukan", "reset": "Reset"
+  },
+  "form": {
+    "save": "Simpan", "cancel": "Batal", "required": "Mohon lengkapi semua kolom yang wajib diisi (*).",
+    "dateInvalid": "Format tanggal tidak valid.", "dateOrder": "Tanggal selesai tidak boleh sebelum tanggal mulai.",
+    "choose": "-- Pilih --", "optional": "opsional"
+  },
+  "common": {
+    "action": "Aksi", "edit": "Edit", "delete": "Hapus", "detail": "Detail", "back": "Kembali", "status": "Status",
+    "all": "Semua", "filter": "Filter", "noData": "Belum ada data.", "confirmDelete": "Yakin ingin menghapus data ini?",
+    "page": "Halaman {page} dari {pages}", "prev": "Sebelumnya", "next": "Berikutnya", "total": "Total: {n} data",
+    "language": "Bahasa"
+  },
+  "flash": {
+    "saved": "Data berhasil disimpan.", "deleted": "Data berhasil dihapus.", "loginFirst": "Silakan masuk terlebih dahulu.",
+    "fileTooBig": "Ukuran file terlalu besar (maksimal 5 MB).", "fileType": "Tipe file tidak diizinkan. Gunakan PDF, JPG, atau PNG."
+  },
+  "error": {
+    "notFound": "Halaman atau data yang Anda cari tidak ditemukan.", "forbidden": "Anda tidak punya akses ke halaman ini.",
+    "server": "Terjadi kesalahan pada server.", "home": "Kembali ke Beranda"
+  }
+}

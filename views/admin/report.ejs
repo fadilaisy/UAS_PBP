@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+<h1 class="no-print"><%= t('menu.report') %></h1>
+<form method="GET" action="/admin/report" class="filter-bar card no-print">
+  <select name="prodi">
+    <option value=""><%= t('student.prodi') %>: <%= t('common.all') %></option>
+    <% C.PRODI.forEach(p => { %><option <%= query.prodi === p ? 'selected' : '' %>><%= p %></option><% }) %>
+  </select>
+  <select name="category">
+    <option value=""><%= t('achievement.category') %>: <%= t('common.all') %></option>
+    <% C.CATEGORIES.forEach(c => { %><option value="<%= c %>" <%= query.category === c ? 'selected' : '' %>><%= t('cat.' + c) %></option><% }) %>
+  </select>
+  <select name="status">
+    <option value=""><%= t('common.status') %>: <%= t('common.all') %></option>
+    <% C.STATUSES.forEach(s => { %><option value="<%= s %>" <%= query.status === s ? 'selected' : '' %>><%= t('status.' + s) %></option><% }) %>
+  </select>
+  <label class="inline"><%= t('report.from') %> <input type="date" name="from" value="<%= query.from || '' %>"></label>
+  <label class="inline"><%= t('report.to') %> <input type="date" name="to" value="<%= query.to || '' %>"></label>
+  <button class="btn" type="submit"><%= t('report.show') %></button>
+  <a href="<%= exportUrl %>" class="btn btn-success">📊 <%= t('report.excel') %></a>
+  <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ <%= t('report.print') %></button>
+</form>
+
+<div class="card report">
+  <div class="report-head">
+    <h2><%= t('report.title') %></h2>
+    <p><%= C.FACULTY %><br>
+      <%= t('student.prodi') %>: <strong><%= query.prodi || t('report.all') %></strong> ·
+      <%= t('report.period') %>: <strong><%= query.from || '…' %> s/d <%= query.to || '…' %></strong> ·
+      <%= t('common.status') %>: <strong><%= query.status ? t('status.' + query.status) : t('report.all') %></strong></p>
+  </div>
+  <h3><%= t('report.summary') %></h3>
+  <p><% summary.forEach(s => { %><span class="tag"><%= t('cat.' + s.category) %>: <%= s.total %></span> <% }) %>
+     <strong><%= t('report.total') %>: <%= rows.length %></strong></p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>No</th><th><%= t('student.nim') %></th><th><%= t('student.name') %></th><th><%= t('student.prodi') %></th><th><%= t('achievement.title') %></th><th><%= t('achievement.category') %></th><th><%= t('achievement.level') %></th><th><%= t('achievement.rank') %></th><th><%= t('achievement.date') %></th></tr></thead>
+    <tbody>
+    <% if (!rows.length) { %><tr><td colspan="9" class="center muted"><%= t('common.noData') %></td></tr><% } %>
+    <% rows.forEach((a, i) => { %>
+      <tr><td><%= i + 1 %></td><td><%= a.nim %></td><td><%= a.student_name %></td><td><%= a.prodi %></td><td><%= a.title %></td>
+        <td><%= t('cat.' + a.category) %></td><td><%= t('level.' + a.level) %></td><td><%= a.rank || '-' %></td><td><%= a.event_date %></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted small"><%= t('report.printedAt') %>: <%= new Date().toLocaleString(lang === 'en' ? 'en-GB' : 'id-ID') %></p>
+</div>
+<%- include('../partials/footer') %>

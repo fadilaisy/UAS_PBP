@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+<h1><%= t('menu.verification') %></h1>
+<div class="tabs">
+  <% ['pending', 'verified', 'rejected', ''].forEach(s => { %>
+    <a href="/admin/achievements?status=<%= s %>" class="<%= query.status === s ? 'active' : '' %>"><%= s ? t('status.' + s) : t('common.all') %></a>
+  <% }) %>
+</div>
+<form method="GET" action="/admin/achievements" class="filter-bar card">
+  <input type="hidden" name="status" value="<%= query.status %>">
+  <input type="text" name="q" value="<%= query.q || '' %>" placeholder="<%= t('search.keyword') %>" class="grow">
+  <select name="category">
+    <option value=""><%= t('achievement.category') %>: <%= t('common.all') %></option>
+    <% C.CATEGORIES.forEach(c => { %><option value="<%= c %>" <%= query.category === c ? 'selected' : '' %>><%= t('cat.' + c) %></option><% }) %>
+  </select>
+  <select name="prodi">
+    <option value=""><%= t('student.prodi') %>: <%= t('common.all') %></option>
+    <% C.PRODI.forEach(p => { %><option <%= query.prodi === p ? 'selected' : '' %>><%= p %></option><% }) %>
+  </select>
+  <select name="year">
+    <option value=""><%= t('achievement.year') %>: <%= t('common.all') %></option>
+    <% years.forEach(y => { %><option <%= String(query.year) === String(y) ? 'selected' : '' %>><%= y %></option><% }) %>
+  </select>
+  <button class="btn" type="submit"><%= t('common.filter') %></button>
+</form>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><%= t('achievement.student') %></th><th><%= t('achievement.title') %></th><th><%= t('achievement.category') %></th><th><%= t('achievement.level') %></th><th><%= t('achievement.document') %></th><th><%= t('common.status') %></th><th><%= t('common.action') %></th></tr></thead>
+  <tbody>
+  <% if (!rows.length) { %><tr><td colspan="7" class="center muted"><%= t('common.noData') %></td></tr><% } %>
+  <% rows.forEach(a => { %>
+    <tr>
+      <td><strong><%= a.student_name %></strong><br><small class="muted"><%= a.nim %> · <%= a.prodi %></small></td>
+      <td><%= a.title %><br><small class="muted"><%= a.organizer %> · <%= a.event_date %></small></td>
+      <td><%= t('cat.' + a.category) %></td>
+      <td><%= t('level.' + a.level) %></td>
+      <td><%- include('../partials/file_link', { file: a.document }) %></td>
+      <td><%- include('../partials/status', { status: a.status }) %></td>
+      <td><a href="/admin/achievements/<%= a.id %>" class="btn btn-sm"><%= a.status === 'pending' ? t('verify.verify') : t('common.detail') %></a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/pagination') %>
+<%- include('../partials/footer') %>

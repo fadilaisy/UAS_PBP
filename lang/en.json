@@ -1,0 +1,130 @@
+{
+  "app": {
+    "name": "Student Achievement Portfolio",
+    "tagline": "Record, manage, and showcase the academic and non-academic achievements of Faculty of Science and Technology students in one place.",
+    "footer": "Student Achievement & Portfolio System - Faculty of Science and Technology"
+  },
+  "menu": {
+    "home": "Home", "search": "Search Achievements", "ranking": "Ranking", "dashboard": "Dashboard",
+    "profile": "My Profile", "achievements": "Achievements", "organizations": "Organizations",
+    "trainings": "Trainings & Seminars", "notifications": "Notifications", "bookmarks": "Bookmarks",
+    "activity": "Activity Log", "students": "Students", "verification": "Achievement Verification",
+    "report": "Reports", "myPortfolio": "My Portfolio", "logout": "Log out", "menu": "Menu"
+  },
+  "auth": {
+    "login": "Log in", "register": "Register", "email": "Email", "password": "Password",
+    "passwordConfirm": "Confirm Password", "noAccount": "Don't have an account?", "haveAccount": "Already have an account?",
+    "invalid": "Wrong email or password.", "welcome": "Welcome, {name}!",
+    "registered": "Registration successful. Please log in.", "emailInvalid": "Invalid email format.",
+    "passwordShort": "Password must be at least 6 characters.", "passwordMismatch": "Password confirmation does not match.",
+    "emailTaken": "Email is already registered.", "nimTaken": "Student ID (NIM) is already registered.",
+    "changePassword": "Change Password", "oldPassword": "Current Password", "newPassword": "New Password",
+    "oldWrong": "Current password is wrong.", "passwordChanged": "Password changed successfully.",
+    "demo": "Demo accounts", "registerInfo": "This registration is for students only."
+  },
+  "student": {
+    "name": "Full Name", "nim": "Student ID (NIM)", "prodi": "Study Program", "faculty": "Faculty",
+    "angkatan": "Intake Year", "gender": "Gender", "male": "Male", "female": "Female",
+    "birthDate": "Date of Birth", "phone": "Phone", "address": "Address", "bio": "About Me",
+    "linkedin": "LinkedIn / Website", "photo": "Profile Photo", "deletePhoto": "Delete Photo",
+    "add": "Add Student", "edit": "Edit Student", "passwordHint": "Leave empty to keep the current password.",
+    "verifiedCount": "Verified Achievements"
+  },
+  "achievement": {
+    "add": "Add Achievement", "edit": "Edit Achievement", "title": "Achievement / Activity Name",
+    "category": "Category", "level": "Level", "organizer": "Organizer", "date": "Event Date",
+    "year": "Year", "rank": "Rank / Result", "rankHint": "E.g.: 1st Place, Finalist, Participant, First Author",
+    "description": "Description", "document": "Proof Document (Certificate / Award)",
+    "documentHint": "PDF, JPG, or PNG. Max 5 MB.", "documentKeep": "Leave empty to keep the current document.",
+    "documentRequired": "A proof document is required.", "photos": "Activity Photos",
+    "photosHint": "You may upload more than one (max. 5 photos), JPG/PNG.", "viewDocument": "View Document",
+    "submitted": "Achievement saved and waiting for admin verification.",
+    "resubmitted": "Changes saved. The achievement is waiting for admin verification again.",
+    "editWarning": "After editing, the status will go back to \"Pending Verification\".",
+    "adminNote": "Admin Note", "history": "Change History", "latest": "Latest Achievements", "student": "Student"
+  },
+  "org": {
+    "add": "Add Organization", "edit": "Edit Organization", "name": "Organization Name", "position": "Position",
+    "start": "Start", "end": "End", "endHint": "Leave empty if still active.", "period": "Period",
+    "present": "present", "description": "Activity Description"
+  },
+  "training": {
+    "add": "Add Training/Seminar", "edit": "Edit Training/Seminar", "name": "Activity Name", "type": "Type",
+    "organizer": "Organizer", "date": "Date", "certificate": "Participation Certificate",
+    "pelatihan": "Training", "seminar": "Seminar", "workshop": "Workshop", "webinar": "Webinar"
+  },
+  "cat": {
+    "akademik": "Academic", "nonakademik": "Non-academic", "penelitian": "Research", "kompetisi": "Competition",
+    "organisasi": "Organization", "pelatihan": "Training", "pengabdian": "Community Service"
+  },
+  "level": {
+    "internasional": "International", "nasional": "National", "provinsi": "Provincial",
+    "kabupaten": "Regency/City", "universitas": "University", "fakultas": "Faculty"
+  },
+  "status": {
+    "pending": "Pending Verification", "verified": "Verified", "rejected": "Rejected"
+  },
+  "verify": {
+    "verify": "Verify", "reject": "Reject", "note": "Note for the student",
+    "noteHint": "Required when rejecting, e.g.: the document is unreadable.",
+    "noteRequired": "A note is required when rejecting.", "verifiedOk": "Achievement verified.",
+    "rejectedOk": "Achievement rejected and the student has been notified.", "by": "Verified by",
+    "decision": "Verification Decision", "waiting": "Waiting for verification"
+  },
+  "notif": {
+    "verified": "Your achievement \"{title}\" has been VERIFIED by the admin.",
+    "rejected": "Your achievement \"{title}\" was REJECTED by the admin.", "empty": "No notifications yet.", "open": "Open"
+  },
+  "bookmark": {
+    "add": "Bookmark", "remove": "Remove Bookmark", "added": "Portfolio bookmarked.",
+    "removed": "Bookmark removed.", "empty": "No bookmarked portfolios yet."
+  },
+  "portfolio": {
+    "view": "View Portfolio", "download": "Download PDF", "print": "Print", "scan": "Scan to open this portfolio",
+    "generated": "Generated by Student Achievement & Portfolio System on", "share": "Share link",
+    "empty": "No verified achievements yet."
+  },
+  "dashboard": {
+    "totalStudents": "Total Students", "totalAchievements": "Total Achievements", "byCategory": "Achievements by Category",
+    "byYear": "Achievements per Year", "byProdi": "Students per Study Program", "needVerify": "Needs Verification",
+    "seeAll": "See all", "quick": "Quick Actions", "recent": "Recent Achievement Activity",
+    "verifiedOnly": "Verified achievements only", "topStudents": "Top Students"
+  },
+  "report": {
+    "title": "Student Achievement Report", "from": "From Date", "to": "To Date", "all": "All",
+    "show": "Show", "excel": "Export Excel", "print": "Print Report", "summary": "Summary by Category",
+    "total": "Total", "period": "Period", "printedAt": "Printed on"
+  },
+  "activity": {
+    "create": "created", "update": "updated", "delete": "deleted", "verify": "verified", "reject": "rejected",
+    "achievement": "achievement", "organization": "organization", "training": "training", "profile": "profile",
+    "student": "student data", "account": "account", "password": "password", "user": "User", "action": "Action",
+    "time": "Time", "entity": "Data Type"
+  },
+  "ranking": {
+    "title": "Top Achieving Students", "desc": "Sorted by the number of verified achievements.",
+    "pos": "Rank", "total": "Achievements", "intl": "International", "national": "National"
+  },
+  "search": {
+    "keyword": "Keyword (name, student ID, title, organizer)", "results": "{n} achievements found", "reset": "Reset"
+  },
+  "form": {
+    "save": "Save", "cancel": "Cancel", "required": "Please fill in all required fields (*).",
+    "dateInvalid": "Invalid date format.", "dateOrder": "End date cannot be before start date.",
+    "choose": "-- Choose --", "optional": "optional"
+  },
+  "common": {
+    "action": "Action", "edit": "Edit", "delete": "Delete", "detail": "Detail", "back": "Back", "status": "Status",
+    "all": "All", "filter": "Filter", "noData": "No data yet.", "confirmDelete": "Are you sure you want to delete this?",
+    "page": "Page {page} of {pages}", "prev": "Previous", "next": "Next", "total": "Total: {n} records",
+    "language": "Language"
+  },
+  "flash": {
+    "saved": "Data saved successfully.", "deleted": "Data deleted successfully.", "loginFirst": "Please log in first.",
+    "fileTooBig": "File is too large (max. 5 MB).", "fileType": "File type not allowed. Use PDF, JPG, or PNG."
+  },
+  "error": {
+    "notFound": "The page or data you are looking for was not found.", "forbidden": "You do not have access to this page.",
+    "server": "A server error occurred.", "home": "Back to Home"
+  }
+}

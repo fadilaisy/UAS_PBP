@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | <%= t('app.name') %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="navbar no-print">
+  <div class="container nav-inner">
+    <a href="/" class="brand">🎓 <span><%= t('app.name') %></span></a>
+    <button class="nav-toggle" type="button" aria-label="<%= t('menu.menu') %>" onclick="document.body.classList.toggle('nav-open')">☰</button>
+    <nav class="nav-links">
+      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>"><%= t('menu.home') %></a>
+      <a href="/search" class="<%= currentPath === '/search' ? 'active' : '' %>"><%= t('menu.search') %></a>
+      <a href="/ranking" class="<%= currentPath === '/ranking' ? 'active' : '' %>"><%= t('menu.ranking') %></a>
+
+      <% if (user && user.role === 'admin') { %>
+        <a href="/admin" class="<%= currentPath === '/admin' || currentPath === '/admin/' ? 'active' : '' %>"><%= t('menu.dashboard') %></a>
+        <a href="/admin/students"><%= t('menu.students') %></a>
+        <a href="/admin/achievements"><%= t('menu.verification') %></a>
+        <a href="/admin/report"><%= t('menu.report') %></a>
+        <a href="/admin/activity"><%= t('menu.activity') %></a>
+      <% } else if (user) { %>
+        <a href="/me"><%= t('menu.dashboard') %></a>
+        <a href="/me/achievements"><%= t('menu.achievements') %></a>
+        <a href="/me/organizations"><%= t('menu.organizations') %></a>
+        <a href="/me/trainings"><%= t('menu.trainings') %></a>
+        <a href="/me/notifications">🔔<% if (unread > 0) { %><span class="badge-count"><%= unread %></span><% } %></a>
+      <% } %>
+
+      <span class="lang-switch">
+        <a href="/lang/id" class="<%= lang === 'id' ? 'active' : '' %>">ID</a> |
+        <a href="/lang/en" class="<%= lang === 'en' ? 'active' : '' %>">EN</a>
+      </span>
+
+      <% if (user) { %>
+        <details class="user-menu">
+          <summary>👤 <%= user.name %></summary>
+          <div class="dropdown">
+            <% if (user.role === 'mahasiswa') { %>
+              <a href="/me/profile"><%= t('menu.profile') %></a>
+              <a href="/me/activity"><%= t('menu.activity') %></a>
+            <% } %>
+            <a href="/bookmarks"><%= t('menu.bookmarks') %></a>
+            <form action="/logout" method="POST"><button type="submit" class="link-btn"><%= t('menu.logout') %></button></form>
+          </div>
+        </details>
+      <% } else { %>
+        <a href="/login" class="btn btn-sm"><%= t('auth.login') %></a>
+        <a href="/register" class="btn btn-sm btn-outline"><%= t('auth.register') %></a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <% if (flash) { %>
+    <div class="alert alert-<%= flash.type %> no-print"><%= flash.msg %></div>
+  <% } %>

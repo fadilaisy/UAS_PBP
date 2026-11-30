@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1><%= item.title %></h1>
+  <div class="actions">
+    <a href="/me/achievements/<%= item.id %>/edit" class="btn btn-outline"><%= t('common.edit') %></a>
+    <a href="/me/achievements" class="btn btn-outline"><%= t('common.back') %></a>
+  </div>
+</div>
+<div class="card">
+  <table class="detail">
+    <tr><th><%= t('common.status') %></th><td><%- include('../partials/status', { status: item.status }) %></td></tr>
+    <% if (item.admin_note) { %><tr><th><%= t('achievement.adminNote') %></th><td class="note"><%= item.admin_note %></td></tr><% } %>
+    <tr><th><%= t('achievement.category') %></th><td><%= t('cat.' + item.category) %></td></tr>
+    <tr><th><%= t('achievement.level') %></th><td><%= t('level.' + item.level) %></td></tr>
+    <tr><th><%= t('achievement.organizer') %></th><td><%= item.organizer %></td></tr>
+    <tr><th><%= t('achievement.date') %></th><td><%= item.event_date %></td></tr>
+    <tr><th><%= t('achievement.rank') %></th><td><%= item.rank || '-' %></td></tr>
+    <tr><th><%= t('achievement.description') %></th><td><%= item.description || '-' %></td></tr>
+    <tr><th><%= t('achievement.document') %></th><td><%- include('../partials/file_link', { file: item.document }) %></td></tr>
+  </table>
+  <% if (photos.length) { %>
+    <h3><%= t('achievement.photos') %></h3>
+    <div class="photo-row"><% photos.forEach(p => { %><a href="/uploads/<%= p.file %>" target="_blank"><img src="/uploads/<%= p.file %>" class="thumb" alt="foto"></a><% }) %></div>
+  <% } %>
+</div>
+<%- include('../partials/history', { history }) %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,18 @@
+<div class="table-wrap">
+<table>
+  <thead><tr><th><%= t('activity.time') %></th><th><%= t('activity.user') %></th><th><%= t('activity.action') %></th><th><%= t('activity.entity') %></th><th><%= t('common.detail') %></th></tr></thead>
+  <tbody>
+  <% if (!rows.length) { %><tr><td colspan="5" class="center muted"><%= t('common.noData') %></td></tr><% } %>
+  <% rows.forEach(l => { %>
+    <tr>
+      <td><small><%= l.created_at %></small></td>
+      <td><%= l.user_name || '-' %></td>
+      <td><span class="tag tag-<%= l.action %>"><%= t('activity.' + l.action) %></span></td>
+      <td><%= t('activity.' + l.entity) %></td>
+      <td><%= l.detail || '-' %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('pagination') %>

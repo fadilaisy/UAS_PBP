@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h1>⭐ <%= t('menu.bookmarks') %></h1>
+<% if (!rows.length) { %><div class="card muted"><%= t('bookmark.empty') %></div><% } %>
+<div class="cards">
+  <% rows.forEach(s => { %>
+    <div class="card person-card">
+      <img src="<%= s.photo ? '/uploads/' + s.photo : '/img/avatar.svg' %>" class="avatar-lg" alt="">
+      <h3><%= s.name %></h3>
+      <p class="muted small"><%= s.nim %> · <%= s.prodi %></p>
+      <p><span class="pill"><%= s.total %></span> <%= t('student.verifiedCount') %></p>
+      <div class="actions">
+        <a href="/portfolio/<%= s.nim %>" class="btn btn-sm"><%= t('portfolio.view') %></a>
+        <form method="POST" action="/portfolio/<%= s.nim %>/bookmark">
+          <button class="btn btn-sm btn-outline" type="submit"><%= t('bookmark.remove') %></button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>

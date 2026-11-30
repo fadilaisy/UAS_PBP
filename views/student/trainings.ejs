@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1><%= t('menu.trainings') %></h1>
+  <a href="/me/trainings/new" class="btn">+ <%= t('training.add') %></a>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><%= t('training.name') %></th><th><%= t('training.type') %></th><th><%= t('training.organizer') %></th><th><%= t('training.date') %></th><th><%= t('training.certificate') %></th><th><%= t('common.action') %></th></tr></thead>
+  <tbody>
+  <% if (!rows.length) { %><tr><td colspan="6" class="center muted"><%= t('common.noData') %></td></tr><% } %>
+  <% rows.forEach(tr => { %>
+    <tr>
+      <td><strong><%= tr.name %></strong></td>
+      <td><%= t('training.' + tr.type) %></td>
+      <td><%= tr.organizer %></td>
+      <td><%= tr.event_date %></td>
+      <td><%- include('../partials/file_link', { file: tr.certificate }) %></td>
+      <td class="actions">
+        <a href="/me/trainings/<%= tr.id %>/edit" class="btn btn-sm btn-outline"><%= t('common.edit') %></a>
+        <form method="POST" action="/me/trainings/<%= tr.id %>/delete" data-confirm="<%= t('common.confirmDelete') %>">
+          <button class="btn btn-sm btn-danger" type="submit"><%= t('common.delete') %></button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/footer') %>

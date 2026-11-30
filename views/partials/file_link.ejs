@@ -1,0 +1,8 @@
+<%# Menampilkan link file upload. Kalau gambar, tampilkan thumbnail. %>
+<% if (file) { %>
+  <% if (/\.(jpe?g|png)$/i.test(file)) { %>
+    <a href="/uploads/<%= file %>" target="_blank"><img src="/uploads/<%= file %>" class="thumb" alt="file"></a>
+  <% } else { %>
+    <a href="/uploads/<%= file %>" target="_blank" class="btn btn-sm btn-outline">📄 <%= t('achievement.viewDocument') %></a>
+  <% } %>
+<% } else { %>-<% } %>

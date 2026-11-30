@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+<h1><%= t('menu.profile') %></h1>
+<div class="grid-profile">
+  <section class="card center">
+    <img src="<%= item.photo ? '/uploads/' + item.photo : '/img/avatar.svg' %>" class="avatar-xl" alt="foto">
+    <h3><%= user.name %></h3>
+    <p class="muted"><%= item.nim %><br><%= user.email %></p>
+    <% if (item.photo) { %>
+      <form method="POST" action="/me/profile/photo/delete" data-confirm="<%= t('common.confirmDelete') %>">
+        <button class="btn btn-sm btn-danger" type="submit"><%= t('student.deletePhoto') %></button>
+      </form>
+    <% } %>
+    <p><a href="/portfolio/<%= item.nim %>" class="btn btn-sm btn-outline">🌐 <%= t('menu.myPortfolio') %></a></p>
+  </section>
+
+  <section class="card">
+    <form method="POST" action="/me/profile" enctype="multipart/form-data">
+      <label><%= t('student.name') %> *
+        <input type="text" name="name" value="<%= user.name %>" required>
+      </label>
+      <div class="grid-2">
+        <label><%= t('student.nim') %>
+          <input type="text" value="<%= item.nim %>" disabled>
+        </label>
+        <label><%= t('student.faculty') %>
+          <input type="text" value="<%= item.fakultas %>" disabled>
+        </label>
+        <label><%= t('student.prodi') %> *
+          <select name="prodi" required>
+            <% C.PRODI.forEach(p => { %><option <%= item.prodi === p ? 'selected' : '' %>><%= p %></option><% }) %>
+          </select>
+        </label>
+        <label><%= t('student.angkatan') %>
+          <input type="number" name="angkatan" min="2000" max="2100" value="<%= item.angkatan || '' %>">
+        </label>
+        <label><%= t('student.gender') %>
+          <select name="gender">
+            <option value=""><%= t('form.choose') %></option>
+            <option value="L" <%= item.gender === 'L' ? 'selected' : '' %>><%= t('student.male') %></option>
+            <option value="P" <%= item.gender === 'P' ? 'selected' : '' %>><%= t('student.female') %></option>
+          </select>
+        </label>
+        <label><%= t('student.birthDate') %>
+          <input type="date" name="birth_date" value="<%= item.birth_date || '' %>">
+        </label>
+        <label><%= t('student.phone') %>
+          <input type="text" name="phone" value="<%= item.phone || '' %>">
+        </label>
+        <label><%= t('student.linkedin') %>
+          <input type="url" name="linkedin" value="<%= item.linkedin || '' %>" placeholder="https://">
+        </label>
+      </div>
+      <label><%= t('student.address') %>
+        <textarea name="address" rows="2"><%= item.address || '' %></textarea>
+      </label>
+      <label><%= t('student.bio') %>
+        <textarea name="bio" rows="3"><%= item.bio || '' %></textarea>
+      </label>
+      <label><%= t('student.photo') %> <small class="muted">(JPG/PNG, max 5 MB)</small>
+        <input type="file" name="photo" accept=".jpg,.jpeg,.png">
+      </label>
+      <button class="btn" type="submit"><%= t('form.save') %></button>
+    </form>
+  </section>
+</div>
+
+<section class="card" style="max-width:520px">
+  <h2><%= t('auth.changePassword') %></h2>
+  <form method="POST" action="/me/password">
+    <label><%= t('auth.oldPassword') %> * <input type="password" name="old_password" required></label>
+    <label><%= t('auth.newPassword') %> * <input type="password" name="new_password" minlength="6" required></label>
+    <label><%= t('auth.passwordConfirm') %> * <input type="password" name="new_password_confirm" minlength="6" required></label>
+    <button class="btn" type="submit"><%= t('form.save') %></button>
+  </form>
+</section>
+<%- include('../partials/footer') %>

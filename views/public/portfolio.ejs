@@ -1,0 +1,78 @@
+<%- include('../partials/header') %>
+<div class="portfolio">
+  <section class="card profile-head">
+    <img src="<%= student.photo ? '/uploads/' + student.photo : '/img/avatar.svg' %>" class="avatar-xl" alt="foto">
+    <div class="grow">
+      <h1><%= student.name %></h1>
+      <p class="big-muted"><%= student.nim %> · <%= student.prodi %></p>
+      <p class="muted"><%= student.fakultas %><% if (student.angkatan) { %> · <%= t('student.angkatan') %> <%= student.angkatan %><% } %></p>
+      <p>✉️ <%= student.email %><% if (student.linkedin && /^https?:\/\//i.test(student.linkedin)) { %> · 🔗 <a href="<%= student.linkedin %>" target="_blank" rel="noopener"><%= student.linkedin %></a><% } %></p>
+      <% if (student.bio) { %><p class="bio"><%= student.bio %></p><% } %>
+      <div class="actions no-print">
+        <a href="/portfolio/<%= student.nim %>/pdf" class="btn btn-sm">⬇️ <%= t('portfolio.download') %></a>
+        <button onclick="window.print()" class="btn btn-sm btn-outline" type="button">🖨️ <%= t('portfolio.print') %></button>
+        <% if (user) { %>
+          <form method="POST" action="/portfolio/<%= student.nim %>/bookmark">
+            <button class="btn btn-sm btn-outline" type="submit"><%= bookmarked ? '★ ' + t('bookmark.remove') : '☆ ' + t('bookmark.add') %></button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+    <div class="qr">
+      <img src="<%= qr %>" alt="QR Code">
+      <small><%= t('portfolio.scan') %></small>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🏆 <%= t('menu.achievements') %> (<%= achievements.length %>)</h2>
+    <% if (!achievements.length) { %><p class="muted"><%= t('portfolio.empty') %></p><% } %>
+    <% Object.keys(grouped).forEach(cat => { %>
+      <h3 class="cat-title"><%= t('cat.' + cat) %></h3>
+      <div class="timeline">
+        <% grouped[cat].forEach(a => { %>
+          <div class="timeline-item">
+            <strong><%= a.title %></strong><% if (a.rank) { %> — <span class="pill"><%= a.rank %></span><% } %>
+            <div class="muted small"><%= t('level.' + a.level) %> · <%= a.organizer %> · <%= a.event_date %></div>
+            <% if (a.description) { %><p><%= a.description %></p><% } %>
+            <div class="photo-row">
+              <% if (a.document) { %><%- include('../partials/file_link', { file: a.document }) %><% } %>
+              <% a.photos.forEach(p => { %><a href="/uploads/<%= p.file %>" target="_blank"><img src="/uploads/<%= p.file %>" class="thumb" alt="foto"></a><% }) %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% }) %>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>👥 <%= t('menu.organizations') %></h2>
+      <% if (!organizations.length) { %><p class="muted"><%= t('common.noData') %></p><% } %>
+      <div class="timeline">
+        <% organizations.forEach(o => { %>
+          <div class="timeline-item">
+            <strong><%= o.position %></strong> — <%= o.name %>
+            <div class="muted small"><%= o.start_date %> s/d <%= o.end_date || t('org.present') %></div>
+            <% if (o.description) { %><p><%= o.description %></p><% } %>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+    <section class="card">
+      <h2>📚 <%= t('menu.trainings') %></h2>
+      <% if (!trainings.length) { %><p class="muted"><%= t('common.noData') %></p><% } %>
+      <div class="timeline">
+        <% trainings.forEach(tr => { %>
+          <div class="timeline-item">
+            <strong><%= tr.name %></strong>
+            <div class="muted small"><%= t('training.' + tr.type) %> · <%= tr.organizer %> · <%= tr.event_date %></div>
+            <% if (tr.certificate) { %><div class="photo-row"><%- include('../partials/file_link', { file: tr.certificate }) %></div><% } %>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  </div>
+  <p class="muted small center"><%= t('portfolio.share') %>: <a href="<%= url %>"><%= url %></a></p>
+</div>
+<%- include('../partials/footer') %>

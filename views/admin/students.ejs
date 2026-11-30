@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1><%= t('menu.students') %></h1>
+  <a href="/admin/students/new" class="btn">+ <%= t('student.add') %></a>
+</div>
+<form method="GET" action="/admin/students" class="filter-bar card">
+  <input type="text" name="q" value="<%= query.q || '' %>" placeholder="<%= t('student.name') %> / <%= t('student.nim') %> / Email" class="grow">
+  <select name="prodi">
+    <option value=""><%= t('student.prodi') %>: <%= t('common.all') %></option>
+    <% C.PRODI.forEach(p => { %><option <%= query.prodi === p ? 'selected' : '' %>><%= p %></option><% }) %>
+  </select>
+  <button class="btn" type="submit"><%= t('common.filter') %></button>
+</form>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><%= t('student.name') %></th><th><%= t('student.nim') %></th><th><%= t('student.prodi') %></th><th><%= t('student.angkatan') %></th><th><%= t('student.verifiedCount') %></th><th><%= t('common.action') %></th></tr></thead>
+  <tbody>
+  <% if (!rows.length) { %><tr><td colspan="6" class="center muted"><%= t('common.noData') %></td></tr><% } %>
+  <% rows.forEach(s => { %>
+    <tr>
+      <td class="person"><img src="<%= s.photo ? '/uploads/' + s.photo : '/img/avatar.svg' %>" class="avatar" alt="">
+        <span><strong><%= s.name %></strong><br><small class="muted"><%= s.email %></small></span></td>
+      <td><%= s.nim %></td>
+      <td><%= s.prodi %></td>
+      <td><%= s.angkatan || '-' %></td>
+      <td><span class="pill"><%= s.verified %></span></td>
+      <td class="actions">
+        <a href="/portfolio/<%= s.nim %>" class="btn btn-sm btn-outline"><%= t('portfolio.view') %></a>
+        <a href="/admin/students/<%= s.id %>/edit" class="btn btn-sm btn-outline"><%= t('common.edit') %></a>
+        <form method="POST" action="/admin/students/<%= s.id %>/delete" data-confirm="<%= t('common.confirmDelete') %>">
+          <button class="btn btn-sm btn-danger" type="submit"><%= t('common.delete') %></button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/pagination') %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<div class="auth-box card">
+  <h1><%= t('auth.register') %></h1>
+  <p class="muted"><%= t('auth.registerInfo') %></p>
+  <% if (typeof error !== 'undefined') { %><div class="alert alert-error"><%= error %></div><% } %>
+  <form method="POST" action="/register">
+    <label><%= t('student.name') %> *
+      <input type="text" name="name" value="<%= old.name || '' %>" required>
+    </label>
+    <div class="grid-2">
+      <label><%= t('student.nim') %> *
+        <input type="text" name="nim" value="<%= old.nim || '' %>" required>
+      </label>
+      <label><%= t('student.angkatan') %>
+        <input type="number" name="angkatan" min="2000" max="2100" value="<%= old.angkatan || '' %>">
+      </label>
+    </div>
+    <label><%= t('student.prodi') %> *
+      <select name="prodi" required>
+        <option value=""><%= t('form.choose') %></option>
+        <% C.PRODI.forEach(p => { %><option <%= old.prodi === p ? 'selected' : '' %>><%= p %></option><% }) %>
+      </select>
+    </label>
+    <label><%= t('auth.email') %> *
+      <input type="email" name="email" value="<%= old.email || '' %>" required>
+    </label>
+    <div class="grid-2">
+      <label><%= t('auth.password') %> *
+        <input type="password" name="password" minlength="6" required>
+      </label>
+      <label><%= t('auth.passwordConfirm') %> *
+        <input type="password" name="password_confirm" minlength="6" required>
+      </label>
+    </div>
+    <button type="submit" class="btn btn-block"><%= t('auth.register') %></button>
+  </form>
+  <p class="center"><%= t('auth.haveAccount') %> <a href="/login"><%= t('auth.login') %></a></p>
+</div>
+<%- include('../partials/footer') %>

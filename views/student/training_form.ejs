@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<h1><%= title %></h1>
+<% if (typeof error !== 'undefined') { %><div class="alert alert-error"><%= error %></div><% } %>
+<form class="card" method="POST" enctype="multipart/form-data" action="<%= item.id ? '/me/trainings/' + item.id : '/me/trainings' %>">
+  <label><%= t('training.name') %> * <input type="text" name="name" value="<%= item.name || '' %>" required></label>
+  <div class="grid-2">
+    <label><%= t('training.type') %> *
+      <select name="type" required>
+        <option value=""><%= t('form.choose') %></option>
+        <% C.TRAINING_TYPES.forEach(ty => { %><option value="<%= ty %>" <%= item.type === ty ? 'selected' : '' %>><%= t('training.' + ty) %></option><% }) %>
+      </select>
+    </label>
+    <label><%= t('training.date') %> * <input type="date" name="event_date" value="<%= item.event_date || '' %>" required></label>
+  </div>
+  <label><%= t('training.organizer') %> * <input type="text" name="organizer" value="<%= item.organizer || '' %>" required></label>
+  <label><%= t('training.certificate') %> <small class="muted">(<%= t('form.optional') %>)</small>
+    <input type="file" name="certificate" accept=".pdf,.jpg,.jpeg,.png">
+    <small class="muted"><%= t('achievement.documentHint') %></small>
+  </label>
+  <% if (item.certificate) { %><p><%- include('../partials/file_link', { file: item.certificate }) %></p><% } %>
+  <div class="actions">
+    <button class="btn" type="submit"><%= t('form.save') %></button>
+    <a href="/me/trainings" class="btn btn-outline"><%= t('form.cancel') %></a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

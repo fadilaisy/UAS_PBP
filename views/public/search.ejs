@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<h1><%= t('menu.search') %></h1>
+
+<form method="GET" action="/search" class="filter-bar card">
+  <input type="text" name="q" value="<%= query.q || '' %>" placeholder="<%= t('search.keyword') %>" class="grow">
+  <select name="category">
+    <option value=""><%= t('achievement.category') %>: <%= t('common.all') %></option>
+    <% C.CATEGORIES.forEach(c => { %><option value="<%= c %>" <%= query.category === c ? 'selected' : '' %>><%= t('cat.' + c) %></option><% }) %>
+  </select>
+  <select name="level">
+    <option value=""><%= t('achievement.level') %>: <%= t('common.all') %></option>
+    <% C.LEVELS.forEach(l => { %><option value="<%= l %>" <%= query.level === l ? 'selected' : '' %>><%= t('level.' + l) %></option><% }) %>
+  </select>
+  <select name="prodi">
+    <option value=""><%= t('student.prodi') %>: <%= t('common.all') %></option>
+    <% C.PRODI.forEach(p => { %><option <%= query.prodi === p ? 'selected' : '' %>><%= p %></option><% }) %>
+  </select>
+  <select name="year">
+    <option value=""><%= t('achievement.year') %>: <%= t('common.all') %></option>
+    <% years.forEach(y => { %><option <%= String(query.year) === String(y) ? 'selected' : '' %>><%= y %></option><% }) %>
+  </select>
+  <button class="btn" type="submit"><%= t('common.filter') %></button>
+  <a href="/search" class="btn btn-outline"><%= t('search.reset') %></a>
+</form>
+
+<p><strong><%= t('search.results', { n: pg.total }) %></strong></p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr>
+    <th><%= t('achievement.student') %></th><th><%= t('achievement.title') %></th>
+    <th><%= t('achievement.category') %></th><th><%= t('achievement.level') %></th>
+    <th><%= t('achievement.organizer') %></th><th><%= t('achievement.date') %></th>
+  </tr></thead>
+  <tbody>
+  <% if (!rows.length) { %><tr><td colspan="6" class="center muted"><%= t('common.noData') %></td></tr><% } %>
+  <% rows.forEach(a => { %>
+    <tr>
+      <td><a href="/portfolio/<%= a.nim %>"><%= a.student_name %></a><br><small class="muted"><%= a.nim %> · <%= a.prodi %></small></td>
+      <td><strong><%= a.title %></strong><% if (a.rank) { %><br><small><%= a.rank %></small><% } %></td>
+      <td><%= t('cat.' + a.category) %></td>
+      <td><%= t('level.' + a.level) %></td>
+      <td><%= a.organizer %></td>
+      <td><%= a.event_date %></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/pagination') %>
+<%- include('../partials/footer') %>

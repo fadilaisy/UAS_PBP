@@ -41,10 +41,8 @@ function makeCertificate(name, title) {
 }
 
 async function main() {
-  // 3. Akun admin
-  db.prepare("INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, 'admin')")
-    .run('Admin Fakultas', 'admin@fst.ac.id', bcrypt.hashSync('admin123', 10));
-  const adminId = 1;
+  // 3. Akun admin sudah dibuat otomatis oleh db.js (admin@fst.ac.id / admin123)
+  const adminId = db.prepare("SELECT id FROM users WHERE role = 'admin'").get().id;
 
   // 4. Mahasiswa contoh
   const students = [

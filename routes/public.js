@@ -9,10 +9,11 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const QRCode = require('qrcode');
-const PDFDocument = require('pdfkit');
+const PDFDocument = require('../utils/pdf');
 const db = require('../database/db');
 const { requireLogin } = require('../middleware/auth');
 const { paginate, pageUrl } = require('../utils/helpers');
+const { UPLOAD_DIR } = require('../config/paths');
 
 const router = express.Router();
 
@@ -158,7 +159,7 @@ router.get('/portfolio/:nim/pdf', async (req, res) => {
   doc.pipe(res);
 
   // Kepala dokumen: foto + identitas + QR Code
-  const photoPath = student.photo ? path.join(__dirname, '..', 'uploads', student.photo) : null;
+  const photoPath = student.photo ? path.join(UPLOAD_DIR, student.photo) : null;
   if (photoPath && fs.existsSync(photoPath)) {
     try { doc.image(photoPath, 50, 50, { fit: [80, 100] }); } catch (e) { /* abaikan foto rusak */ }
   }

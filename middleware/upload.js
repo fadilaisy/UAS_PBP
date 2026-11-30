@@ -10,13 +10,14 @@
 const multer = require('multer');
 const path = require('path');
 const crypto = require('crypto');
+const { UPLOAD_DIR } = require('../config/paths');
 
 const DOC_EXT = ['.pdf', '.jpg', '.jpeg', '.png'];
 const IMAGE_EXT = ['.jpg', '.jpeg', '.png'];
 const IMAGE_FIELDS = ['photo', 'photos']; // nama input yang khusus gambar
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, path.join(__dirname, '..', 'uploads')),
+  destination: (req, file, cb) => cb(null, UPLOAD_DIR),
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
     const random = crypto.randomBytes(8).toString('hex');

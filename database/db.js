@@ -1,6 +1,7 @@
 // ============================================================
 // database/db.js
 // Membuka koneksi ke database SQLite dan membuat tabel.
+// Lokasi file database diatur di config/paths.js.
 // SQLite = database dalam satu file (database/portfolio.db),
 // tidak perlu install MySQL/XAMPP. Sudah bawaan Node.js.
 // ============================================================
@@ -9,7 +10,7 @@ const { DatabaseSync } = require('node:sqlite');
 const fs = require('fs');
 const path = require('path');
 
-const DB_FILE = path.join(__dirname, 'portfolio.db');
+const { DB_FILE } = require('../config/paths');
 const db = new DatabaseSync(DB_FILE);
 
 // Aktifkan foreign key supaya data terkait ikut terhapus (ON DELETE CASCADE)

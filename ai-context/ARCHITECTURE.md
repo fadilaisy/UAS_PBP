@@ -27,7 +27,8 @@ student-portfolio/
 │   ├── upload.js           # multer (export default: instance upload)
 │   └── i18n.js             # { i18n (middleware), translate(lang, key, params) }
 ├── utils/helpers.js        # logActivity, notify, removeUpload, paginate, pageUrl, getStudentByUser, emptyToNull
-├── utils/pdf.js            # export PDFDocument (pdfkit) yang font Helvetica-nya sudah didaftarkan
+├── utils/pdf.js            # export PDFDocument (pdfkit 0.20.2) + file font Helvetica di-require agar ikut terbawa
+├── utils/cloud.js          # ENABLED, pull, push, fetchUpload, removeUpload, lock (khusus Vercel Blob)
 ├── lang/id.json, en.json   # teks dua bahasa (struktur kunci identik)
 ├── routes/
 │   ├── auth.js             # /login /register /logout /lang/:code
@@ -48,8 +49,11 @@ student-portfolio/
 0. `app.set('trust proxy', 1)` (agar req.protocol = https di hosting)
 2. static: `public/` di `/`, `UPLOAD_DIR` di `/uploads`, Chart.js di `/vendor/chart.js`
 3. `express.urlencoded`
-4. `express-session` (cookie httpOnly, sameSite lax, 8 jam; secret acak tiap start → login hilang saat restart)
-4b. (khusus Vercel) jika tabel students kosong → `fillDemo(db)`; semua request menunggu sampai selesai
+4. `cookie-session` (isi session di cookie bertanda tangan, httpOnly, sameSite lax, 8 jam; kunci = env `SESSION_SECRET`,
+   lokal tanpa env = acak tiap start). Login & logout cukup mengganti `req.session = { ... }` (tidak ada `regenerate`).
+4b. (khusus Vercel) `ready`: pull database dari Blob; kalau belum ada & tabel students kosong → `fillDemo(db)` lalu push.
+    Jika Blob aktif: tiap request dikunci per instance (`cloud.lock`), `cloud.pull()` dulu; untuk POST, `res.redirect`/`res.render`
+    dibungkus supaya `cloud.push()` selesai SEBELUM jawaban dikirim. `/uploads/:name` yang belum ada lokal diambil dari Blob.
 5. `i18n` → `res.locals.t`, `res.locals.lang`
 6. locals umum: `user`, `C`, `currentPath`, `query`, `flash` (dibaca lalu dihapus), `unread` (jumlah notifikasi)
 7. router: auth (`/`), public (`/`), student (`/me`), admin (`/admin`)
@@ -79,8 +83,13 @@ Mahasiswa melihat lonceng 🔔 (angka merah) → /me/notifications (otomatis tan
 ```
 
 ## Deploy ke Vercel
-- Vercel mendeteksi Express otomatis dari `app.js` (yang meng-export `app`). Tidak ada `vercel.json`.
+- `vercel.json` berisi `{"framework": "express"}`. Preset "node" membundel kode (rolldown) dan merusak `require` → app crash.
+- Loader Vercel **tidak mendukung `require()` paket ESM** → pdfkit dikunci di 0.20.2 (fontkit 2 CommonJS). Cek paket baru
+  dengan `node --no-experimental-require-module`.
 - Sistem file Vercel **read-only** kecuali `/tmp` → semua tulis-file lewat `config/paths.js` (`DB_FILE`, `UPLOAD_DIR`).
-- `/tmp` tidak permanen dan tidak dibagi antar-instance → data bisa hilang; karena itu data contoh diisi otomatis.
+- `/tmp` tidak permanen dan TIDAK dibagi antar-instance → `utils/cloud.js` menyimpan `db/portfolio.db` dan `uploads/*`
+  di Vercel Blob privat (env `BLOB_READ_WRITE_TOKEN`). Pull pakai ETag (ifNoneMatch), push pakai ifMatch (anti-timpa).
+  Untuk uji tanpa Vercel: env `FAKE_BLOB_DIR` (folder lokal pengganti Blob) dan `DATA_DIR` (pengganti /tmp).
+- `database/db.js` meng-export objek pembungkus (`prepare`, `exec`, `reopen`) agar file database bisa diganti saat pull.
 - Library yang memuat file secara dinamis bisa tidak ikut terbawa ke bundle Vercel. Contoh: font pdfkit →
   diselesaikan di `utils/pdf.js` dengan `PDFDocument.registerStdFonts(require('pdfkit/standard-fonts/...'))`.

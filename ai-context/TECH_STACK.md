@@ -14,16 +14,17 @@
 | Web framework | Express | **5.x** (`^5.3.0`) | BUKAN Express 4, lihat CODING_RULES |
 | Template | EJS | `^7.0.2` | file `.ejs` di `views/` |
 | Database | SQLite via **`node:sqlite`** (bawaan Node) | - | BUKAN `sqlite3`, BUKAN `better-sqlite3`, BUKAN MySQL |
-| Session | express-session | `^1.19.0` | MemoryStore (cukup untuk tugas) |
+| Session | cookie-session | `^2.1.1` | session di cookie bertanda tangan (jalan di banyak server) |
 | Hash password | bcryptjs | `^3.0.3` | `hashSync`, `compareSync` |
 | Upload | multer | `^2.5.0` | disk storage ke `uploads/` |
 | QR Code | qrcode | `^1.5.4` | `toDataURL`, `toBuffer` |
-| PDF | pdfkit | `^0.21.0` | portofolio PDF & sertifikat contoh |
+| PDF | pdfkit | `0.20.2` (dikunci) | portofolio PDF & sertifikat contoh; 0.21 memakai fontkit ESM yang gagal di Vercel |
 | Excel | exceljs | `^4.4.0` | ekspor `.xlsx` |
+| Penyimpanan online | @vercel/blob | `^2.9.0` | hanya dipakai di Vercel (utils/cloud.js) |
 | Grafik | chart.js | `^4.6.2` | dilayani dari `node_modules` di `/vendor/chart.js` |
 | CSS | CSS biasa | - | **tanpa** Bootstrap/Tailwind |
 
-`package.json` memakai `"overrides": { "uuid": "^11.1.1" }` supaya `npm audit` bersih (exceljs memakai uuid lama).
+`package.json` memakai `"overrides": { "uuid": "^11.1.1", "zod": "^4.6.6" }` supaya `npm audit` bersih.
 
 ## Perintah
 ```bash
@@ -36,9 +37,9 @@ Port bisa diganti: `PORT=4000 npm start` (Mac/Linux) atau `set PORT=4000&& npm s
 
 ## Hosting
 - Lokal: `npm start` (data permanen di `database/portfolio.db` dan `uploads/`).
-- Vercel: tanpa konfigurasi (deteksi Express otomatis). Data di `/tmp` (sementara) + data contoh otomatis.
-  Opsional env `SESSION_SECRET`. Lihat ARCHITECTURE.md bagian Deploy ke Vercel.
+- Vercel: `vercel.json` (preset express) + Blob store privat (`BLOB_READ_WRITE_TOKEN`) + env `SESSION_SECRET`.
+  Data contoh dibuat otomatis saat Blob masih kosong. Lihat ARCHITECTURE.md bagian Deploy ke Vercel.
 
 ## Yang TIDAK dipakai (jangan ditambahkan tanpa alasan)
 MySQL/XAMPP, Sequelize/Prisma/ORM, React/Vue, TypeScript, Bootstrap, jQuery, dotenv,
-connect-flash, method-override, cookie-parser, nodemon.
+connect-flash, method-override, cookie-parser, nodemon, express-session.

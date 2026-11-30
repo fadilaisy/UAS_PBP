@@ -1,0 +1,5 @@
+node_modules/
+database/portfolio.db
+database/portfolio.db-*
+uploads/*
+!uploads/.gitkeep

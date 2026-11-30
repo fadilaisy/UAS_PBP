@@ -1,0 +1,27 @@
+{
+  "name": "student-portfolio",
+  "version": "1.0.0",
+  "description": "Student Achievement and Portfolio System - Fakultas Sains dan Teknologi",
+  "main": "app.js",
+  "scripts": {
+    "start": "node --no-warnings app.js",
+    "seed": "node --no-warnings database/seed.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "chart.js": "^4.6.2",
+    "ejs": "^7.0.2",
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  }
+}

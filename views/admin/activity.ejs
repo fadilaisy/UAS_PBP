@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<h1><%= t('menu.activity') %></h1>
+<form method="GET" action="/admin/activity" class="filter-bar card">
+  <select name="entity">
+    <option value=""><%= t('activity.entity') %>: <%= t('common.all') %></option>
+    <% ['achievement','organization','training','profile','student','account','password'].forEach(e => { %>
+      <option value="<%= e %>" <%= query.entity === e ? 'selected' : '' %>><%= t('activity.' + e) %></option>
+    <% }) %>
+  </select>
+  <button class="btn" type="submit"><%= t('common.filter') %></button>
+</form>
+<%- include('../partials/activity_table') %>
+<%- include('../partials/footer') %>

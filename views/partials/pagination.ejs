@@ -1,0 +1,13 @@
+<%# Navigasi halaman. Butuh variabel: pg (hasil paginate) dan pageUrl(nomor) %>
+<% if (pg.pages > 1) { %>
+<nav class="pagination no-print">
+  <% if (pg.page > 1) { %><a href="<%= pageUrl(pg.page - 1) %>">« <%= t('common.prev') %></a><% } %>
+  <% for (let i = 1; i <= pg.pages; i++) { %>
+    <% if (i === 1 || i === pg.pages || Math.abs(i - pg.page) <= 2) { %>
+      <a href="<%= pageUrl(i) %>" class="<%= i === pg.page ? 'current' : '' %>"><%= i %></a>
+    <% } else if (Math.abs(i - pg.page) === 3) { %><span>…</span><% } %>
+  <% } %>
+  <% if (pg.page < pg.pages) { %><a href="<%= pageUrl(pg.page + 1) %>"><%= t('common.next') %> »</a><% } %>
+</nav>
+<% } %>
+<p class="muted small"><%= t('common.total', { n: pg.total }) %></p>

@@ -1,0 +1,10 @@
+<section class="card">
+  <h3><%= t('achievement.history') %></h3>
+  <% if (!history.length) { %><p class="muted"><%= t('common.noData') %></p><% } %>
+  <ul class="plain-list">
+    <% history.forEach(h => { %>
+      <li><small class="muted"><%= h.created_at %></small> — <strong><%= h.user_name || '-' %></strong>
+        <%= t('activity.' + h.action) %> <%= t('activity.' + h.entity) %></li>
+    <% }) %>
+  </ul>
+</section>

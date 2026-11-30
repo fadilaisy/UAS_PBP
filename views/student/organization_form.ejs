@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<h1><%= title %></h1>
+<% if (typeof error !== 'undefined') { %><div class="alert alert-error"><%= error %></div><% } %>
+<form class="card" method="POST" action="<%= item.id ? '/me/organizations/' + item.id : '/me/organizations' %>">
+  <div class="grid-2">
+    <label><%= t('org.name') %> * <input type="text" name="name" value="<%= item.name || '' %>" required></label>
+    <label><%= t('org.position') %> * <input type="text" name="position" value="<%= item.position || '' %>" required></label>
+    <label><%= t('org.start') %> * <input type="date" name="start_date" value="<%= item.start_date || '' %>" required></label>
+    <label><%= t('org.end') %> <input type="date" name="end_date" value="<%= item.end_date || '' %>">
+      <small class="muted"><%= t('org.endHint') %></small></label>
+  </div>
+  <label><%= t('org.description') %> <textarea name="description" rows="3"><%= item.description || '' %></textarea></label>
+  <div class="actions">
+    <button class="btn" type="submit"><%= t('form.save') %></button>
+    <a href="/me/organizations" class="btn btn-outline"><%= t('form.cancel') %></a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

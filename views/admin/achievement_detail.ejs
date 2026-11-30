@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1><%= item.title %></h1>
+  <a href="/admin/achievements" class="btn btn-outline"><%= t('common.back') %></a>
+</div>
+<div class="grid-2">
+  <section class="card">
+    <table class="detail">
+      <tr><th><%= t('achievement.student') %></th><td><a href="/portfolio/<%= item.nim %>"><%= item.student_name %></a> (<%= item.nim %>)<br><small><%= item.prodi %></small></td></tr>
+      <tr><th><%= t('common.status') %></th><td><%- include('../partials/status', { status: item.status }) %></td></tr>
+      <% if (item.verifier_name) { %><tr><th><%= t('verify.by') %></th><td><%= item.verifier_name %> · <%= item.verified_at %></td></tr><% } %>
+      <% if (item.admin_note) { %><tr><th><%= t('achievement.adminNote') %></th><td class="note"><%= item.admin_note %></td></tr><% } %>
+      <tr><th><%= t('achievement.category') %></th><td><%= t('cat.' + item.category) %></td></tr>
+      <tr><th><%= t('achievement.level') %></th><td><%= t('level.' + item.level) %></td></tr>
+      <tr><th><%= t('achievement.organizer') %></th><td><%= item.organizer %></td></tr>
+      <tr><th><%= t('achievement.date') %></th><td><%= item.event_date %></td></tr>
+      <tr><th><%= t('achievement.rank') %></th><td><%= item.rank || '-' %></td></tr>
+      <tr><th><%= t('achievement.description') %></th><td><%= item.description || '-' %></td></tr>
+    </table>
+    <% if (photos.length) { %>
+      <h3><%= t('achievement.photos') %></h3>
+      <div class="photo-row"><% photos.forEach(p => { %><a href="/uploads/<%= p.file %>" target="_blank"><img src="/uploads/<%= p.file %>" class="thumb" alt="foto"></a><% }) %></div>
+    <% } %>
+  </section>
+
+  <section class="card">
+    <h2><%= t('achievement.document') %></h2>
+    <% if (item.document && /\.pdf$/i.test(item.document)) { %>
+      <iframe src="/uploads/<%= item.document %>" class="doc-preview" title="dokumen"></iframe>
+      <p><%- include('../partials/file_link', { file: item.document }) %></p>
+    <% } else if (item.document) { %>
+      <a href="/uploads/<%= item.document %>" target="_blank"><img src="/uploads/<%= item.document %>" class="doc-image" alt="dokumen"></a>
+    <% } else { %><p class="muted">-</p><% } %>
+
+    <h2><%= t('verify.decision') %></h2>
+    <form method="POST" action="/admin/achievements/<%= item.id %>/verify">
+      <label><%= t('verify.note') %>
+        <textarea name="note" rows="3" placeholder="<%= t('verify.noteHint') %>"><%= item.admin_note || '' %></textarea>
+      </label>
+      <div class="actions">
+        <button class="btn btn-success" type="submit" name="decision" value="verified">✔ <%= t('verify.verify') %></button>
+        <button class="btn btn-danger" type="submit" name="decision" value="rejected">✖ <%= t('verify.reject') %></button>
+      </div>
+    </form>
+    <hr>
+    <form method="POST" action="/admin/achievements/<%= item.id %>/delete" data-confirm="<%= t('common.confirmDelete') %>">
+      <button class="btn btn-sm btn-outline" type="submit">🗑 <%= t('common.delete') %></button>
+    </form>
+  </section>
+</div>
+<%- include('../partials/history', { history }) %>
+<%- include('../partials/footer') %>

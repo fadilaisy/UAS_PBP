@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+<h1>🔔 <%= t('menu.notifications') %></h1>
+<% if (!rows.length) { %><div class="card muted"><%= t('notif.empty') %></div><% } %>
+<% rows.forEach(n => { %>
+  <div class="card notif <%= n.is_read ? '' : 'unread' %> notif-<%= n.type %>">
+    <div><%= n.type === 'verified' ? '✅' : '❌' %> <%= t('notif.' + n.type, { title: n.title }) %></div>
+    <% if (n.note) { %><div class="note"><strong><%= t('achievement.adminNote') %>:</strong> <%= n.note %></div><% } %>
+    <small class="muted"><%= n.created_at %></small>
+    <% if (n.link) { %> · <a href="<%= n.link %>"><%= t('notif.open') %></a><% } %>
+  </div>
+<% }) %>
+<%- include('../partials/footer') %>

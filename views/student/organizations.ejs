@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1><%= t('menu.organizations') %></h1>
+  <a href="/me/organizations/new" class="btn">+ <%= t('org.add') %></a>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><%= t('org.name') %></th><th><%= t('org.position') %></th><th><%= t('org.period') %></th><th><%= t('org.description') %></th><th><%= t('common.action') %></th></tr></thead>
+  <tbody>
+  <% if (!rows.length) { %><tr><td colspan="5" class="center muted"><%= t('common.noData') %></td></tr><% } %>
+  <% rows.forEach(o => { %>
+    <tr>
+      <td><strong><%= o.name %></strong></td>
+      <td><%= o.position %></td>
+      <td><%= o.start_date %> s/d <%= o.end_date || t('org.present') %></td>
+      <td><%= o.description || '-' %></td>
+      <td class="actions">
+        <a href="/me/organizations/<%= o.id %>/edit" class="btn btn-sm btn-outline"><%= t('common.edit') %></a>
+        <form method="POST" action="/me/organizations/<%= o.id %>/delete" data-confirm="<%= t('common.confirmDelete') %>">
+          <button class="btn btn-sm btn-danger" type="submit"><%= t('common.delete') %></button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/footer') %>

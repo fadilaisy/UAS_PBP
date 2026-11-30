@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+<h1><%= t('menu.dashboard') %> Admin</h1>
+<div class="stats">
+  <div class="stat"><span><%= stats.students %></span><%= t('dashboard.totalStudents') %></div>
+  <div class="stat"><span><%= stats.achievements %></span><%= t('dashboard.totalAchievements') %></div>
+  <div class="stat stat-warn"><span><%= stats.pending %></span><%= t('status.pending') %></div>
+  <div class="stat stat-ok"><span><%= stats.verified %></span><%= t('status.verified') %></div>
+  <div class="stat stat-danger"><span><%= stats.rejected %></span><%= t('status.rejected') %></div>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <h2><%= t('dashboard.byCategory') %></h2>
+    <p class="muted small"><%= t('dashboard.verifiedOnly') %></p>
+    <canvas data-chart="bar" data-label="<%= t('menu.achievements') %>"
+      data-labels="<%= JSON.stringify(byCategory.map(r => t('cat.' + r.category))) %>"
+      data-values="<%= JSON.stringify(byCategory.map(r => r.total)) %>"></canvas>
+  </section>
+  <section class="card">
+    <h2><%= t('dashboard.byYear') %></h2>
+    <p class="muted small"><%= t('dashboard.verifiedOnly') %></p>
+    <canvas data-chart="line" data-label="<%= t('menu.achievements') %>"
+      data-labels="<%= JSON.stringify(byYear.map(r => r.year)) %>"
+      data-values="<%= JSON.stringify(byYear.map(r => r.total)) %>"></canvas>
+  </section>
+  <section class="card">
+    <h2><%= t('dashboard.byProdi') %></h2>
+    <canvas data-chart="doughnut"
+      data-labels="<%= JSON.stringify(byProdi.map(r => r.prodi)) %>"
+      data-values="<%= JSON.stringify(byProdi.map(r => r.total)) %>"></canvas>
+  </section>
+  <section class="card">
+    <div class="page-head"><h2><%= t('dashboard.needVerify') %></h2><a href="/admin/achievements"><%= t('dashboard.seeAll') %> →</a></div>
+    <% if (!pendingList.length) { %><p class="muted"><%= t('common.noData') %></p><% } %>
+    <ul class="plain-list">
+      <% pendingList.forEach(a => { %>
+        <li><a href="/admin/achievements/<%= a.id %>"><strong><%= a.title %></strong></a><br>
+          <small class="muted"><%= a.student_name %> (<%= a.nim %>) · <%= t('cat.' + a.category) %> · <%= a.created_at %></small></li>
+      <% }) %>
+    </ul>
+  </section>
+</div>
+<script src="/vendor/chart.js"></script>
+<%- include('../partials/footer') %>

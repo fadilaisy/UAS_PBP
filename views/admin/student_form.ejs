@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<% const isEdit = !!item.id; %>
+<h1><%= title %></h1>
+<% if (typeof error !== 'undefined') { %><div class="alert alert-error"><%= error %></div><% } %>
+<form class="card" method="POST" enctype="multipart/form-data" action="<%= isEdit ? '/admin/students/' + item.id : '/admin/students' %>">
+  <div class="grid-2">
+    <label><%= t('student.name') %> * <input type="text" name="name" value="<%= item.name || '' %>" required></label>
+    <label><%= t('student.nim') %> * <input type="text" name="nim" value="<%= item.nim || '' %>" required></label>
+    <label><%= t('auth.email') %> * <input type="email" name="email" value="<%= item.email || '' %>" required></label>
+    <label><%= t('auth.password') %> <%= isEdit ? '' : '*' %>
+      <input type="password" name="password" minlength="6" <%= isEdit ? '' : 'required' %>>
+      <% if (isEdit) { %><small class="muted"><%= t('student.passwordHint') %></small><% } %>
+    </label>
+    <label><%= t('student.prodi') %> *
+      <select name="prodi" required>
+        <option value=""><%= t('form.choose') %></option>
+        <% C.PRODI.forEach(p => { %><option <%= item.prodi === p ? 'selected' : '' %>><%= p %></option><% }) %>
+      </select>
+    </label>
+    <label><%= t('student.angkatan') %> <input type="number" name="angkatan" min="2000" max="2100" value="<%= item.angkatan || '' %>"></label>
+    <label><%= t('student.gender') %>
+      <select name="gender">
+        <option value=""><%= t('form.choose') %></option>
+        <option value="L" <%= item.gender === 'L' ? 'selected' : '' %>><%= t('student.male') %></option>
+        <option value="P" <%= item.gender === 'P' ? 'selected' : '' %>><%= t('student.female') %></option>
+      </select>
+    </label>
+    <label><%= t('student.birthDate') %> <input type="date" name="birth_date" value="<%= item.birth_date || '' %>"></label>
+    <label><%= t('student.phone') %> <input type="text" name="phone" value="<%= item.phone || '' %>"></label>
+    <label><%= t('student.linkedin') %> <input type="url" name="linkedin" value="<%= item.linkedin || '' %>" placeholder="https://"></label>
+  </div>
+  <label><%= t('student.address') %> <textarea name="address" rows="2"><%= item.address || '' %></textarea></label>
+  <label><%= t('student.bio') %> <textarea name="bio" rows="3"><%= item.bio || '' %></textarea></label>
+  <label><%= t('student.photo') %> <input type="file" name="photo" accept=".jpg,.jpeg,.png"></label>
+  <% if (item.photo) { %><img src="/uploads/<%= item.photo %>" class="avatar-lg" alt="foto"><% } %>
+  <div class="actions">
+    <button class="btn" type="submit"><%= t('form.save') %></button>
+    <a href="/admin/students" class="btn btn-outline"><%= t('form.cancel') %></a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

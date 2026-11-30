@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1><%= t('menu.achievements') %></h1>
+  <a href="/me/achievements/new" class="btn">+ <%= t('achievement.add') %></a>
+</div>
+
+<form method="GET" action="/me/achievements" class="filter-bar card">
+  <select name="status">
+    <option value=""><%= t('common.status') %>: <%= t('common.all') %></option>
+    <% C.STATUSES.forEach(s => { %><option value="<%= s %>" <%= query.status === s ? 'selected' : '' %>><%= t('status.' + s) %></option><% }) %>
+  </select>
+  <select name="category">
+    <option value=""><%= t('achievement.category') %>: <%= t('common.all') %></option>
+    <% C.CATEGORIES.forEach(c => { %><option value="<%= c %>" <%= query.category === c ? 'selected' : '' %>><%= t('cat.' + c) %></option><% }) %>
+  </select>
+  <button class="btn" type="submit"><%= t('common.filter') %></button>
+</form>
+
+<div class="table-wrap">
+<table>
+  <thead><tr>
+    <th>No</th><th><%= t('achievement.title') %></th><th><%= t('achievement.category') %></th>
+    <th><%= t('achievement.level') %></th><th><%= t('achievement.date') %></th>
+    <th><%= t('common.status') %></th><th><%= t('common.action') %></th>
+  </tr></thead>
+  <tbody>
+  <% if (!rows.length) { %><tr><td colspan="7" class="center muted"><%= t('common.noData') %></td></tr><% } %>
+  <% rows.forEach((a, i) => { %>
+    <tr>
+      <td><%= pg.offset + i + 1 %></td>
+      <td><strong><%= a.title %></strong><% if (a.rank) { %><br><small><%= a.rank %></small><% } %></td>
+      <td><%= t('cat.' + a.category) %></td>
+      <td><%= t('level.' + a.level) %></td>
+      <td><%= a.event_date %></td>
+      <td><%- include('../partials/status', { status: a.status }) %></td>
+      <td class="actions">
+        <a href="/me/achievements/<%= a.id %>" class="btn btn-sm btn-outline"><%= t('common.detail') %></a>
+        <a href="/me/achievements/<%= a.id %>/edit" class="btn btn-sm btn-outline"><%= t('common.edit') %></a>
+        <form method="POST" action="/me/achievements/<%= a.id %>/delete" data-confirm="<%= t('common.confirmDelete') %>">
+          <button class="btn btn-sm btn-danger" type="submit"><%= t('common.delete') %></button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/pagination') %>
+<%- include('../partials/footer') %>

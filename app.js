@@ -1,0 +1,93 @@
+// ============================================================
+// app.js  —  FILE UTAMA APLIKASI
+// Jalankan dengan perintah:  npm start
+// Lalu buka browser ke:      http://localhost:3000
+// ============================================================
+
+const express = require('express');
+const session = require('express-session');
+const path = require('path');
+const crypto = require('crypto');
+
+const db = require('./database/db');
+const constants = require('./config/constants');
+const { i18n } = require('./middleware/i18n');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// ---------- 1. Pengaturan tampilan (view engine EJS) ----------
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+// ---------- 2. File statis (CSS, JS, gambar, file upload) ----------
+app.use(express.static(path.join(__dirname, 'public')));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+// Library grafik Chart.js diambil langsung dari node_modules (bisa offline)
+app.use('/vendor/chart.js', express.static(path.join(__dirname, 'node_modules/chart.js/dist/chart.umd.min.js')));
+
+// ---------- 3. Membaca data dari form ----------
+app.use(express.urlencoded({ extended: true }));
+
+// ---------- 4. Session (untuk menyimpan status login & bahasa) ----------
+app.use(session({
+  secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 8 } // 8 jam
+}));
+
+// ---------- 5. Bahasa (Indonesia / Inggris) ----------
+app.use(i18n);
+
+// ---------- 6. Data yang selalu tersedia di semua halaman ----------
+app.use((req, res, next) => {
+  res.locals.user = req.session.user || null;
+  res.locals.C = constants;
+  res.locals.currentPath = req.path;
+  res.locals.query = req.query;
+  // pesan sukses/gagal yang muncul sekali (flash message)
+  res.locals.flash = req.session.flash || null;
+  delete req.session.flash;
+  // jumlah notifikasi yang belum dibaca
+  res.locals.unread = 0;
+  if (req.session.user) {
+    const row = db.prepare('SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND is_read = 0')
+      .get(req.session.user.id);
+    res.locals.unread = row.n;
+  }
+  next();
+});
+
+// ---------- 7. Daftar route (alamat halaman) ----------
+app.use('/', require('./routes/auth'));
+app.use('/', require('./routes/public'));
+app.use('/me', require('./routes/student'));
+app.use('/admin', require('./routes/admin'));
+
+// ---------- 8. Halaman tidak ditemukan (404) ----------
+app.use((req, res) => {
+  res.status(404).render('error', { title: '404', message: res.locals.t('error.notFound') });
+});
+
+// ---------- 9. Penanganan error ----------
+app.use((err, req, res, next) => {
+  const t = res.locals.t || ((k) => k);
+  // Error upload file (terlalu besar / tipe tidak diizinkan)
+  if (err.code === 'LIMIT_FILE_SIZE' || err.code === 'INVALID_FILE_TYPE') {
+    req.session.flash = {
+      type: 'error',
+      msg: err.code === 'LIMIT_FILE_SIZE' ? t('flash.fileTooBig') : t('flash.fileType')
+    };
+    return res.redirect(req.get('Referer') || '/');
+  }
+  console.error(err);
+  res.status(500).render('error', { title: '500', message: t('error.server') });
+});
+
+app.listen(PORT, () => {
+  console.log('==============================================');
+  console.log(' Aplikasi berjalan di: http://localhost:' + PORT);
+  console.log(' Tekan CTRL + C untuk menghentikan.');
+  console.log('==============================================');
+});

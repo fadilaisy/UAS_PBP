@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+<h1><%= t('menu.dashboard') %></h1>
+<p class="muted"><%= student.nim %> · <%= student.prodi %></p>
+
+<div class="stats">
+  <div class="stat"><span><%= stats.verified %></span><%= t('status.verified') %></div>
+  <div class="stat stat-warn"><span><%= stats.pending %></span><%= t('status.pending') %></div>
+  <div class="stat stat-danger"><span><%= stats.rejected %></span><%= t('status.rejected') %></div>
+  <div class="stat"><span><%= stats.organizations %></span><%= t('menu.organizations') %></div>
+  <div class="stat"><span><%= stats.trainings %></span><%= t('menu.trainings') %></div>
+</div>
+
+<div class="card">
+  <h2><%= t('dashboard.quick') %></h2>
+  <div class="actions">
+    <a href="/me/achievements/new" class="btn">+ <%= t('achievement.add') %></a>
+    <a href="/me/organizations/new" class="btn btn-outline">+ <%= t('org.add') %></a>
+    <a href="/me/trainings/new" class="btn btn-outline">+ <%= t('training.add') %></a>
+    <a href="/me/profile" class="btn btn-outline"><%= t('menu.profile') %></a>
+    <a href="/portfolio/<%= student.nim %>" class="btn btn-outline">🌐 <%= t('menu.myPortfolio') %></a>
+  </div>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <h2><%= t('dashboard.byYear') %></h2>
+    <p class="muted small"><%= t('dashboard.verifiedOnly') %></p>
+    <canvas data-chart="bar" data-label="<%= t('menu.achievements') %>"
+      data-labels="<%= JSON.stringify(byYear.map(r => r.year)) %>"
+      data-values="<%= JSON.stringify(byYear.map(r => r.total)) %>"></canvas>
+  </section>
+  <section class="card">
+    <h2><%= t('dashboard.byCategory') %></h2>
+    <p class="muted small"><%= t('dashboard.verifiedOnly') %></p>
+    <canvas data-chart="doughnut"
+      data-labels="<%= JSON.stringify(byCategory.map(r => t('cat.' + r.category))) %>"
+      data-values="<%= JSON.stringify(byCategory.map(r => r.total)) %>"></canvas>
+  </section>
+</div>
+
+<section class="card">
+  <h2><%= t('dashboard.recent') %></h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th><%= t('achievement.title') %></th><th><%= t('achievement.category') %></th><th><%= t('common.status') %></th><th></th></tr></thead>
+    <tbody>
+      <% if (!recent.length) { %><tr><td colspan="4" class="center muted"><%= t('common.noData') %></td></tr><% } %>
+      <% recent.forEach(a => { %>
+        <tr>
+          <td><%= a.title %></td>
+          <td><%= t('cat.' + a.category) %></td>
+          <td><%- include('../partials/status', { status: a.status }) %></td>
+          <td><a href="/me/achievements/<%= a.id %>"><%= t('common.detail') %></a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  </div>
+</section>
+<script src="/vendor/chart.js"></script>
+<%- include('../partials/footer') %>

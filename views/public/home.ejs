@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<section class="hero">
+  <h1><%= t('app.name') %></h1>
+  <p><%= t('app.tagline') %></p>
+  <form action="/search" method="GET" class="hero-search">
+    <input type="text" name="q" placeholder="<%= t('search.keyword') %>">
+    <button class="btn" type="submit"><%= t('menu.search') %></button>
+  </form>
+</section>
+
+<div class="stats">
+  <div class="stat"><span><%= stats.students %></span><%= t('dashboard.totalStudents') %></div>
+  <div class="stat"><span><%= stats.verified %></span><%= t('status.verified') %></div>
+  <div class="stat"><span><%= stats.organizations %></span><%= t('menu.organizations') %></div>
+  <div class="stat"><span><%= stats.trainings %></span><%= t('menu.trainings') %></div>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>🏆 <%= t('dashboard.topStudents') %></h2>
+    <% if (!top.length) { %><p class="muted"><%= t('common.noData') %></p><% } %>
+    <ol class="rank-list">
+      <% top.forEach(s => { %>
+        <li>
+          <a href="/portfolio/<%= s.nim %>" class="person">
+            <img src="<%= s.photo ? '/uploads/' + s.photo : '/img/avatar.svg' %>" class="avatar" alt="">
+            <span><strong><%= s.name %></strong><br><small class="muted"><%= s.nim %> · <%= s.prodi %></small></span>
+          </a>
+          <span class="pill"><%= s.total %></span>
+        </li>
+      <% }) %>
+    </ol>
+    <a href="/ranking"><%= t('dashboard.seeAll') %> →</a>
+  </section>
+
+  <section class="card">
+    <h2>✨ <%= t('achievement.latest') %></h2>
+    <% if (!latest.length) { %><p class="muted"><%= t('common.noData') %></p><% } %>
+    <ul class="plain-list">
+      <% latest.forEach(a => { %>
+        <li>
+          <strong><%= a.title %></strong><% if (a.rank) { %> — <%= a.rank %><% } %><br>
+          <small class="muted">
+            <a href="/portfolio/<%= a.nim %>"><%= a.student_name %></a> ·
+            <%= t('cat.' + a.category) %> · <%= t('level.' + a.level) %> · <%= a.event_date %>
+          </small>
+        </li>
+      <% }) %>
+    </ul>
+    <a href="/search"><%= t('dashboard.seeAll') %> →</a>
+  </section>
+</div>
+<%- include('../partials/footer') %>

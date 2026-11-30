@@ -1,5 +1,13 @@
 # PROJECT — Ringkasan Proyek
 
+> **Tujuan file ini:** Memberi tahu AI aplikasi apa yang dibuat: daftar fitur wajib dan bonus dari soal UAS, peran pengguna, dan aturan bisnis (misalnya prestasi baru selalu menunggu verifikasi, hanya prestasi terverifikasi yang tampil di publik).
+>
+> **Menghasilkan / mengatur:** Tidak membuat satu file khusus, tetapi menentukan LOGIKA di semua file, terutama `routes/*.js` (alur verifikasi, ranking, hak akses).
+>
+> **Dipakai di:** Semua tahap (bagian dari Prompt 0) dan Tahap 9
+>
+> **Kalau tidak dilampirkan:** AI menebak sendiri fitur yang dibuat. Ada fitur soal yang terlewat atau aturan verifikasi yang salah.
+
 ## Identitas
 - **Nama aplikasi:** Student Achievement & Portfolio System (judul tampilan: "Portofolio Prestasi Mahasiswa")
 - **Konteks:** Proyek Akhir (UAS) Mata Kuliah Pemrograman Berbasis Platform, Fakultas Sains dan Teknologi

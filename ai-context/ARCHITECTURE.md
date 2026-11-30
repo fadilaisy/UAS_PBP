@@ -1,5 +1,13 @@
 # ARCHITECTURE — Struktur Folder & Alur
 
+> **Tujuan file ini:** Menentukan nama folder, nama file, dan isi tiap folder, urutan middleware, serta alur sebuah request.
+>
+> **Menghasilkan / mengatur:** Struktur folder proyek dan `app.js` (urutan pengaturan aplikasi).
+>
+> **Dipakai di:** Semua tahap (Prompt 0), terutama Tahap 3
+>
+> **Kalau tidak dilampirkan:** File ditaruh di folder atau nama yang berbeda sehingga muncul error "Cannot find module".
+
 ## Struktur folder
 ```
 student-portfolio/

@@ -1,5 +1,13 @@
 # TESTING — Uji Manual
 
+> **Tujuan file ini:** Daftar skenario uji manual beserta hasil yang benar.
+>
+> **Menghasilkan / mengatur:** Tidak membuat file. Menghasilkan daftar periksa apakah aplikasi sudah benar.
+>
+> **Dipakai di:** Tahap 9 dan setiap selesai mengubah kode
+>
+> **Kalau tidak dilampirkan:** Kesalahan baru ketahuan saat demo di depan dosen.
+
 Jalankan `npm run seed` lalu `npm start`, buka http://localhost:3000. Setelah mengubah kode, ulangi daftar ini.
 
 | No | Skenario | Langkah | Hasil yang benar |

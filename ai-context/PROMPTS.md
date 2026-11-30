@@ -1,5 +1,11 @@
 # PROMPTS — Contoh Prompt Siap Pakai
 
+> **Tujuan file ini:** Contoh prompt untuk menjelaskan kode, memperbaiki error, dan menambah atau mengubah fitur SETELAH aplikasi jadi.
+>
+> **Menghasilkan / mengatur:** Tidak dilampirkan ke AI; ini sumber prompt yang Anda salin.
+>
+> **Dipakai di:** Bab 8 modul ini
+
 Ganti bagian dalam `[kurung siku]`. Selalu lampirkan file konteks (lihat README.md) dan file kode terkait.
 
 ## 1. Pembuka (kirim pertama kali)

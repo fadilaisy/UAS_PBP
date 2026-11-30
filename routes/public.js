@@ -14,6 +14,7 @@ const db = require('../database/db');
 const { requireLogin } = require('../middleware/auth');
 const { paginate, pageUrl } = require('../utils/helpers');
 const { UPLOAD_DIR } = require('../config/paths');
+const cloud = require('../utils/cloud');
 
 const router = express.Router();
 
@@ -159,6 +160,7 @@ router.get('/portfolio/:nim/pdf', async (req, res) => {
   doc.pipe(res);
 
   // Kepala dokumen: foto + identitas + QR Code
+  if (student.photo && cloud.ENABLED) await cloud.fetchUpload(student.photo);
   const photoPath = student.photo ? path.join(UPLOAD_DIR, student.photo) : null;
   if (photoPath && fs.existsSync(photoPath)) {
     try { doc.image(photoPath, 50, 50, { fit: [80, 100] }); } catch (e) { /* abaikan foto rusak */ }

@@ -8,6 +8,7 @@ const path = require('path');
 const db = require('../database/db');
 const { PER_PAGE } = require('../config/constants');
 const { UPLOAD_DIR } = require('../config/paths');
+const cloud = require('./cloud');
 
 // Simpan riwayat aktivitas ke tabel activity_logs
 function logActivity(user, action, entity, entityId, detail) {
@@ -29,6 +30,7 @@ function removeUpload(filename) {
   if (!filename) return;
   const full = path.join(UPLOAD_DIR, path.basename(filename));
   fs.unlink(full, () => {}); // abaikan error kalau file sudah tidak ada
+  if (cloud.ENABLED) cloud.removeUpload(filename); // hapus juga salinannya di Vercel Blob
 }
 
 // Hitung data pagination: halaman ke berapa, total halaman, offset SQL

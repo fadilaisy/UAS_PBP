@@ -11,7 +11,7 @@ const fs = require('fs');
 
 const ROOT = path.join(__dirname, '..');
 const IS_VERCEL = !!process.env.VERCEL;
-const DATA_DIR = IS_VERCEL ? '/tmp/student-portfolio' : ROOT;
+const DATA_DIR = process.env.DATA_DIR || (IS_VERCEL ? '/tmp/student-portfolio' : ROOT);
 
 const DB_FILE = path.join(DATA_DIR, 'database', 'portfolio.db');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');

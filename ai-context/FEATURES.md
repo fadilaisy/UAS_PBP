@@ -1,5 +1,13 @@
 # FEATURES — Peta Fitur ke File
 
+> **Tujuan file ini:** Peta setiap fitur ke file yang mengerjakannya, plus akun demo.
+>
+> **Menghasilkan / mengatur:** Tidak membuat file. Dipakai agar AI tahu file mana yang harus dibuat atau diubah untuk suatu fitur.
+>
+> **Dipakai di:** Tahap 5, saat menambah atau mengubah fitur (Bab 8)
+>
+> **Kalau tidak dilampirkan:** AI mengubah file yang salah atau membuat file baru yang sebenarnya sudah ada.
+
 | Fitur | Route / file utama | View |
 |---|---|---|
 | Login, register, logout | `routes/auth.js` | `views/auth/*` |

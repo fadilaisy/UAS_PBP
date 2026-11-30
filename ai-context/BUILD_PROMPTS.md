@@ -1,5 +1,11 @@
 # BUILD PROMPTS — Membangun Aplikasi dari Nol dengan AI
 
+> **Tujuan file ini:** Semua prompt untuk membangun aplikasi dari nol secara bertahap (Prompt 0, Tahap 1 sampai 9, prompt perbaikan P1 sampai P4).
+>
+> **Menghasilkan / mengatur:** Tidak dilampirkan ke AI; ini sumber prompt yang Anda SALIN dan kirim.
+>
+> **Dipakai di:** Bab 5 dan Bab 6 modul ini
+
 Prompt berurutan untuk membangun ulang aplikasi ini **dari folder kosong** dengan bantuan AI
 (Gemini, ChatGPT, Copilot, dll.). Dipakai bersama **Modul Membangun Aplikasi dengan Bantuan AI** (folder `docs/`).
 

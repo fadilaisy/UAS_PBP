@@ -1,5 +1,13 @@
 # DATABASE — Skema & Aturan Data
 
+> **Tujuan file ini:** Rancangan database: 9 tabel, nama dan tipe setiap kolom, relasi antar tabel, nilai yang diizinkan.
+>
+> **Menghasilkan / mengatur:** `database/schema.sql`, `database/db.js`, `database/seed.js`, dan semua query SQL di `routes/*.js`.
+>
+> **Dipakai di:** Tahap 1, 6A, 8
+>
+> **Kalau tidak dilampirkan:** Nama kolom berbeda-beda antar file sehingga muncul error "no such column".
+
 - Mesin: SQLite, file `database/portfolio.db`, dibuka di `database/db.js` dengan `node:sqlite`.
 - Skema sumber kebenaran: `database/schema.sql` (dijalankan setiap start, `CREATE TABLE IF NOT EXISTS`).
 - Tanggal disimpan sebagai **teks** `YYYY-MM-DD`; waktu `datetime('now','localtime')` → `YYYY-MM-DD HH:MM:SS`.

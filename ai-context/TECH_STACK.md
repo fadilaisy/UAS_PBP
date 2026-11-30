@@ -1,5 +1,13 @@
 # TECH STACK — Teknologi & Versi
 
+> **Tujuan file ini:** Mengunci teknologi dan versinya: Node.js 22+, Express 5, EJS, SQLite bawaan Node, serta daftar library yang boleh dipakai.
+>
+> **Menghasilkan / mengatur:** `package.json` (daftar library dan perintah npm), dan baris `require(...)` di semua file `.js`.
+>
+> **Dipakai di:** Semua tahap (Prompt 0), terutama Tahap 1
+>
+> **Kalau tidak dilampirkan:** AI memilih teknologi lain (PHP, MySQL, React, library lain) sehingga tahap-tahap berikutnya tidak cocok.
+
 | Bagian | Teknologi | Versi | Catatan |
 |---|---|---|---|
 | Runtime | Node.js | **>= 22.13** (disarankan LTS 22 atau 24) | wajib, karena memakai `node:sqlite` |

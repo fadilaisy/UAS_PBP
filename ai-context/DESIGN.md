@@ -1,5 +1,13 @@
 # DESIGN — Panduan Tampilan
 
+> **Tujuan file ini:** Panduan tampilan: warna, font, nama class CSS untuk tombol, kartu, tabel, form, tampilan HP, dan tampilan cetak.
+>
+> **Menghasilkan / mengatur:** `public/css/style.css`, `public/js/app.js` (grafik), dan susunan HTML di semua `views/*.ejs`.
+>
+> **Dipakai di:** Tahap 3 (dan dirujuk saat membuat halaman lain)
+>
+> **Kalau tidak dilampirkan:** Setiap halaman tampil dengan gaya berbeda, atau memakai class yang tidak ada di CSS sehingga tampil polos.
+
 Semua gaya ada di **satu file**: `public/css/style.css`. Tidak memakai framework CSS.
 Kalau membuat halaman baru, **pakai class yang sudah ada** di bawah ini, jangan membuat gaya baru kecuali perlu.
 

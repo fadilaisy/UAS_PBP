@@ -1,5 +1,13 @@
 # CODING RULES — Aturan Wajib & Jebakan Umum
 
+> **Tujuan file ini:** Aturan menulis kode dan daftar kesalahan yang sering dibuat AI versi lama (Express 4, sqlite3, callback, res.redirect('back'), dll.).
+>
+> **Menghasilkan / mengatur:** Gaya penulisan SEMUA file `.js` dan `.ejs`: cara query database, cara upload, cara menampilkan pesan, cara menghapus data.
+>
+> **Dipakai di:** Semua tahap (Prompt 0) dan Prompt perbaikan P4
+>
+> **Kalau tidak dilampirkan:** Kode terlihat benar tetapi error saat dijalankan karena memakai cara lama.
+
 > Baca ini sebelum menulis kode. Banyak AI dilatih dengan contoh Express 4 / sqlite3 dan akan
 > menghasilkan kode yang **tidak jalan** di proyek ini.
 

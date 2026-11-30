@@ -1,5 +1,13 @@
 # ROUTES — Daftar URL
 
+> **Tujuan file ini:** Daftar semua alamat (URL) halaman, metode GET/POST, parameter filter, dan siapa yang boleh mengakses.
+>
+> **Menghasilkan / mengatur:** `routes/auth.js`, `routes/public.js`, `routes/student.js`, `routes/admin.js`, serta link dan `action` form di file `views/*.ejs`.
+>
+> **Dipakai di:** Tahap 4, 5, 6A, 7A
+>
+> **Kalau tidak dilampirkan:** Link di halaman tidak cocok dengan alamat di server sehingga muncul halaman 404.
+
 Keterangan akses: **Publik** = tanpa login · **Login** = semua role · **Mhs** = role mahasiswa · **Admin** = role admin.
 Semua aksi yang mengubah data memakai **POST** (form HTML tidak mendukung PUT/DELETE).
 

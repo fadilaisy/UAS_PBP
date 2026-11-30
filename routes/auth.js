@@ -40,14 +40,13 @@ router.post('/login', (req, res) => {
     });
   }
 
-  // Buat session baru supaya aman, tapi tetap simpan bahasa yang dipilih
-  const lang = req.session.lang;
-  req.session.regenerate(() => {
-    req.session.lang = lang;
-    req.session.user = { id: user.id, name: user.name, email: user.email, role: user.role };
-    req.session.flash = { type: 'success', msg: t('auth.welcome', { name: user.name }) };
-    res.redirect(homeFor(user));
-  });
+  // Buat session baru, tapi tetap simpan bahasa yang dipilih
+  req.session = {
+    lang: req.session.lang,
+    user: { id: user.id, name: user.name, email: user.email, role: user.role },
+    flash: { type: 'success', msg: t('auth.welcome', { name: user.name }) }
+  };
+  res.redirect(homeFor(user));
 });
 
 // ---------- REGISTER (khusus mahasiswa) ----------
@@ -93,11 +92,9 @@ router.post('/register', (req, res) => {
 
 // ---------- LOGOUT ----------
 router.post('/logout', (req, res) => {
-  const lang = req.session.lang;
-  req.session.regenerate(() => {
-    req.session.lang = lang;
-    res.redirect('/login');
-  });
+  // Hapus data login, tapi tetap simpan bahasa yang dipilih
+  req.session = { lang: req.session.lang };
+  res.redirect('/login');
 });
 
 module.exports = router;

@@ -31,14 +31,17 @@ Mau dibantu AI (ChatGPT/Gemini/Claude) untuk mengubah atau menambah fitur? Lampi
 ## Deploy ke Vercel
 
 1. Login ke https://vercel.com dengan akun GitHub → **Add New… → Project** → pilih repo ini → **Deploy**.
-   Tidak perlu pengaturan tambahan; Vercel otomatis mendeteksi aplikasi Express (`app.js`).
-2. (Disarankan) di **Settings → Environment Variables** tambahkan `SESSION_SECRET` berisi teks acak panjang.
+   `vercel.json` sudah mengunci preset **Express**, jadi tidak perlu mengubah pengaturan build.
+2. Buka project → **Storage** → **Create** → **Blob** → pilih akses **Private** → hubungkan ke project ini.
+   Vercel otomatis menambahkan env `BLOB_READ_WRITE_TOKEN`.
+3. Di **Settings → Environment Variables** tambahkan `SESSION_SECRET` berisi teks acak panjang.
+4. **Deployments → Redeploy**. Saat pertama dibuka, data contoh otomatis dibuat.
 
-> **Keterbatasan Vercel:** Vercel tidak punya penyimpanan file permanen. Aplikasi otomatis menyimpan database
-> dan file upload di folder sementara `/tmp`, lalu **mengisi data contoh** bila database kosong. Akibatnya data
-> baru (akun, prestasi, upload) **bisa hilang sewaktu-waktu** (misalnya setelah aplikasi tidak dibuka beberapa
-> menit atau setelah deploy ulang), dan login bisa ter-logout. Cocok untuk demo; untuk data permanen jalankan
-> di komputer sendiri atau hosting yang punya disk (mis. Railway/Render dengan volume).
+> **Kenapa perlu Blob?** Vercel menjalankan aplikasi di beberapa server sementara yang hanya boleh menulis ke
+> `/tmp` dan tidak berbagi isi `/tmp`. `utils/cloud.js` menyimpan file database dan file upload di Vercel Blob
+> (privat) supaya semua server memakai data yang sama dan data tidak hilang. Tanpa Blob, aplikasi tetap jalan
+> tetapi data baru bisa hilang sewaktu-waktu. Login disimpan di cookie bertanda tangan (`cookie-session`)
+> sehingga tetap berlaku di semua server. Mode lokal (`npm start`) tidak memakai semua ini.
 
 ## Akun demo (setelah `npm run seed`)
 
@@ -80,7 +83,8 @@ student-portfolio/
 ├── routes/                # auth, public, student (/me), admin (/admin)
 ├── utils/
 │   ├── helpers.js         # fungsi bantu: log aktivitas, notifikasi, pagination
-│   └── pdf.js             # pdfkit + font (agar PDF jalan di Vercel)
+│   ├── pdf.js             # pdfkit + font (agar PDF jalan di Vercel)
+│   └── cloud.js           # sinkronisasi database & upload ke Vercel Blob (khusus Vercel)
 ├── lang/                  # teks bahasa Indonesia (id.json) & Inggris (en.json)
 ├── views/                 # halaman EJS
 ├── public/                # CSS, JavaScript, gambar

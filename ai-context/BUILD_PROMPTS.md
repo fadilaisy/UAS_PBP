@@ -105,6 +105,7 @@ TAHAP 3. Buatkan:
 1. app.js — sesuai urutan middleware di ARCHITECTURE.md. Untuk SEMENTARA daftarkan hanya
    router './routes/auth' di '/'. Baris router lain (public, student /me, admin /admin) tulis
    sebagai komentar supaya nanti tinggal dibuka. Sertakan 404 handler dan error handler upload.
+   Session memakai cookie-session (keys: [process.env.SESSION_SECRET atau teks acak]).
    Port: process.env.PORT || 3000. app.set('trust proxy', 1). Folder /uploads dilayani dari UPLOAD_DIR.
    app.listen hanya jika require.main === module, dan akhiri dengan module.exports = app
    (agar bisa di-deploy ke Vercel). Cetak alamat http://localhost:3000 saat menyala.
@@ -132,7 +133,7 @@ Lampirkan tambahan: `ROUTES.md`, isi `routes/auth.js`, `views/partials/header.ej
 TAHAP 4. Lengkapi routes/auth.js sesuai ROUTES.md bagian routes/auth.js:
 GET/POST /login, GET/POST /register (khusus mahasiswa, membuat baris users dan students),
 POST /logout. Validasi register: semua wajib, format email, sandi minimal 6, konfirmasi sama,
-email dan NIM belum terdaftar. Login memakai session.regenerate dan tetap menyimpan bahasa.
+email dan NIM belum terdaftar. Login mengganti seluruh session: req.session = { lang, user, flash } (cookie-session, tanpa regenerate).
 Admin diarahkan ke /admin, mahasiswa ke /me. HAPUS route GET / sementara dari tahap 3.
 Buat juga views/auth/login.ejs (tampilkan info akun demo) dan views/auth/register.ejs.
 Berikan file lengkap.
@@ -256,6 +257,29 @@ TAHAP 9. Saya sudah menyelesaikan semua tahap. Berdasarkan PROJECT.md, buatkan d
 semua fitur wajib (a–l) dan bonus (a–m), beserta cara saya mengujinya di browser satu per satu.
 ```
 Lalu jalankan seluruh daftar di `TESTING.md`.
+
+---
+
+## Tahap 10 (opsional) — Online di Vercel
+Lampirkan tambahan: `TECH_STACK.md` bagian Hosting, isi `app.js`, `database/db.js`, `utils/helpers.js`.
+
+```
+TAHAP 10. Siapkan aplikasi agar jalan di Vercel sesuai ARCHITECTURE.md bagian "Deploy ke Vercel":
+1. vercel.json berisi {"framework": "express"}.
+2. utils/cloud.js — export { ENABLED, pull, push, fetchUpload, removeUpload, lock }. ENABLED jika ada
+   BLOB_READ_WRITE_TOKEN (atau FAKE_BLOB_DIR untuk uji). Simpan database sebagai blob privat
+   'db/portfolio.db' dan file upload sebagai 'uploads/<nama>' memakai @vercel/blob (get, put, head, del)
+   dengan access 'private'. pull(): get dengan ifNoneMatch ETag terakhir; jika berubah tulis ke DB_FILE lalu
+   db.reopen(). push(): upload file baru di UPLOAD_DIR, lalu database jika isinya berubah, memakai ifMatch.
+   Samakan format ETag (buang tanda kutip). lock(): antrean agar satu request diproses satu per satu.
+3. database/db.js — export objek { prepare, exec, reopen } yang membungkus koneksi DatabaseSync.
+4. Perubahan app.js: tunggu pull/isi data contoh sebelum melayani request; jika ENABLED, tiap request
+   lock + pull, dan untuk POST bungkus res.redirect & res.render agar push selesai sebelum jawaban dikirim;
+   route GET /uploads/:name mengambil file dari Blob jika belum ada lokal.
+5. utils/helpers.js removeUpload juga menghapus file di Blob. Route PDF memanggil fetchUpload untuk foto.
+```
+**Titik Cek 10:** deploy ke Vercel (Bab 6.6 Modul Tutorial), buat Blob store privat, isi `SESSION_SECRET`,
+redeploy. Tambah prestasi lalu muat ulang halaman beberapa kali → data tetap ada.
 
 ---
 

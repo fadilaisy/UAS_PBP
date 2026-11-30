@@ -17,7 +17,7 @@ Semua aksi yang mengubah data memakai **POST** (form HTML tidak mendukung PUT/DE
 | GET | /lang/:code | Publik | `id` / `en`, simpan di session, kembali ke halaman sebelumnya |
 | GET/POST | /login | Publik | login; admin → `/admin`, mahasiswa → `/me` |
 | GET/POST | /register | Publik | daftar akun mahasiswa (+profil students) |
-| POST | /logout | Login | `session.regenerate`, bahasa tetap disimpan |
+| POST | /logout | Login | `req.session = { lang }` (hapus login, bahasa tetap disimpan) |
 
 ## routes/public.js (dipasang di `/`)
 | Method | URL | Akses | Fungsi |

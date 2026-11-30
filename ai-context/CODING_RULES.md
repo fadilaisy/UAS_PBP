@@ -53,6 +53,9 @@ const newId = Number(r.lastInsertRowid);                                 // last
 - Lokasi folder upload **selalu** `UPLOAD_DIR` dari `config/paths.js`, jangan `path.join(__dirname, '..', 'uploads')`
   (di Vercel hanya `/tmp` yang boleh ditulisi).
 
+## 4c. Session
+- `cookie-session`: tulis/baca `req.session.x` biasa. Login/logout: `req.session = { ... }`. **Tidak ada** `req.session.regenerate`.
+
 ## 4b. PDF
 - Pakai `const PDFDocument = require('../utils/pdf')`, **bukan** `require('pdfkit')` langsung, dan hanya font
   Helvetica / Helvetica-Bold / Helvetica-Oblique (font lain harus didaftarkan dulu di `utils/pdf.js`).

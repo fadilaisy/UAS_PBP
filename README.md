@@ -20,7 +20,10 @@ Fakultas Sains dan Teknologi. Proyek Akhir Mata Kuliah **Pemrograman Berbasis Pl
 
 3. Buka browser ke **http://localhost:3000**
 
-Panduan lengkap langkah demi langkah ada di folder `docs/` (Modul Tutorial, format DOCX dan PDF).
+Panduan lengkap ada di folder `docs/` (format DOCX dan PDF):
+
+- **Modul_Tutorial_Student_Portfolio** — membuat aplikasi dengan menyalin kode, langkah demi langkah dari nol.
+- **Modul_Membangun_dengan_AI** — membangun aplikasi dengan bantuan AI (Gemini/ChatGPT) memakai prompt bertahap.
 
 Mau dibantu AI (ChatGPT/Gemini/Claude) untuk mengubah atau menambah fitur? Lampirkan file-file di folder
 `ai-context/` ke percakapan AI — mulai dari `ai-context/README.md`.

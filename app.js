@@ -2,6 +2,7 @@
 // app.js  —  FILE UTAMA APLIKASI
 // Jalankan dengan perintah:  npm start
 // Lalu buka browser ke:      http://localhost:3000
+// Bisa juga di-deploy ke Vercel (lihat bagian paling bawah).
 // ============================================================
 
 const express = require('express');
@@ -11,10 +12,15 @@ const crypto = require('crypto');
 
 const db = require('./database/db');
 const constants = require('./config/constants');
+const { UPLOAD_DIR, IS_VERCEL } = require('./config/paths');
 const { i18n } = require('./middleware/i18n');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Di hosting (Vercel), aplikasi berada di belakang proxy HTTPS.
+// Ini membuat alamat di QR Code memakai https:// yang benar.
+app.set('trust proxy', 1);
 
 // ---------- 1. Pengaturan tampilan (view engine EJS) ----------
 app.set('view engine', 'ejs');
@@ -22,7 +28,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 // ---------- 2. File statis (CSS, JS, gambar, file upload) ----------
 app.use(express.static(path.join(__dirname, 'public')));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads', express.static(UPLOAD_DIR));
 // Library grafik Chart.js diambil langsung dari node_modules (bisa offline)
 app.use('/vendor/chart.js', express.static(path.join(__dirname, 'node_modules/chart.js/dist/chart.umd.min.js')));
 
@@ -36,6 +42,15 @@ app.use(session({
   saveUninitialized: false,
   cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 8 } // 8 jam
 }));
+
+// ---------- 4b. Data contoh otomatis di Vercel ----------
+// Di Vercel, database disimpan sementara di /tmp dan bisa kosong lagi
+// sewaktu-waktu. Kalau kosong, isi otomatis dengan data contoh.
+let demoReady = Promise.resolve();
+if (IS_VERCEL && db.prepare('SELECT COUNT(*) AS n FROM students').get().n === 0) {
+  demoReady = require('./database/demo')(db).catch((err) => console.error('Gagal mengisi data contoh:', err));
+}
+app.use((req, res, next) => { demoReady.then(() => next()); });
 
 // ---------- 5. Bahasa (Indonesia / Inggris) ----------
 app.use(i18n);
@@ -85,9 +100,16 @@ app.use((err, req, res, next) => {
   res.status(500).render('error', { title: '500', message: t('error.server') });
 });
 
-app.listen(PORT, () => {
-  console.log('==============================================');
-  console.log(' Aplikasi berjalan di: http://localhost:' + PORT);
-  console.log(' Tekan CTRL + C untuk menghentikan.');
-  console.log('==============================================');
-});
+// ---------- 10. Menyalakan server ----------
+// Saat dijalankan dengan "npm start", server mendengarkan di port 3000.
+// Saat di Vercel, Vercel sendiri yang menjalankan "app" (tidak perlu listen).
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log('==============================================');
+    console.log(' Aplikasi berjalan di: http://localhost:' + PORT);
+    console.log(' Tekan CTRL + C untuk menghentikan.');
+    console.log('==============================================');
+  });
+}
+
+module.exports = app;

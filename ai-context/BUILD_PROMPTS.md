@@ -47,14 +47,17 @@ Jawab hanya "SIAP" jika sudah paham. Tugas tahap ini akan saya kirim berikutnya.
 Lampirkan tambahan: `DATABASE.md`
 
 ```
-TAHAP 1. Buatkan file-file berikut:
+TAHAP 1. Buatkan 5 file berikut:
 1. package.json — sesuai TECH_STACK.md (nama "student-portfolio", script "start":
    "node --no-warnings app.js" dan "seed": "node --no-warnings database/seed.js",
    engines node >=22.13.0, overrides uuid ^11.1.1).
 2. config/constants.js — APP_NAME, FACULTY ('Fakultas Sains dan Teknologi'), PRODI (8 prodi FST),
    CATEGORIES, LEVELS, STATUSES, TRAINING_TYPES, PER_PAGE = 10. Isi daftar persis seperti DATABASE.md.
 3. database/schema.sql — 9 tabel persis sesuai DATABASE.md, pakai CREATE TABLE IF NOT EXISTS.
-4. database/db.js — buka database/portfolio.db dengan DatabaseSync dari node:sqlite,
+4. config/paths.js — export ROOT, IS_VERCEL (!!process.env.VERCEL), DB_FILE dan UPLOAD_DIR.
+   Lokal: DB_FILE = database/portfolio.db dan UPLOAD_DIR = uploads/ di folder proyek.
+   Jika IS_VERCEL: keduanya di dalam /tmp/student-portfolio. Buat foldernya dengan fs.mkdirSync recursive.
+5. database/db.js — buka DB_FILE (dari config/paths.js) dengan DatabaseSync dari node:sqlite,
    PRAGMA foreign_keys = ON, jalankan schema.sql, lalu jika belum ada user ber-role admin,
    buat admin "Admin Fakultas", admin@fst.ac.id, sandi admin123 (bcryptjs hashSync 10). Export db.
 ```
@@ -77,7 +80,7 @@ TAHAP 2. Buatkan file-file berikut:
 2. middleware/auth.js — requireLogin dan requireRole(role). Role salah → status 403 render 'error'
    dengan title '403' dan message t('error.forbidden'). Belum login → flash t('flash.loginFirst'),
    redirect /login.
-3. middleware/upload.js — satu instance multer diskStorage ke folder uploads, nama file
+3. middleware/upload.js — satu instance multer diskStorage ke UPLOAD_DIR (dari config/paths.js), nama file
    Date.now()-acak.ext, maks 5 MB. Field 'photo' dan 'photos' hanya .jpg .jpeg .png; field lain
    .pdf .jpg .jpeg .png. Tipe salah → error dengan code 'INVALID_FILE_TYPE'. Export instance-nya.
 4. middleware/i18n.js — memuat lang/id.json dan lang/en.json, fungsi translate(lang, key, params)
@@ -102,7 +105,9 @@ TAHAP 3. Buatkan:
 1. app.js — sesuai urutan middleware di ARCHITECTURE.md. Untuk SEMENTARA daftarkan hanya
    router './routes/auth' di '/'. Baris router lain (public, student /me, admin /admin) tulis
    sebagai komentar supaya nanti tinggal dibuka. Sertakan 404 handler dan error handler upload.
-   Port: process.env.PORT || 3000. Cetak alamat http://localhost:3000 saat menyala.
+   Port: process.env.PORT || 3000. app.set('trust proxy', 1). Folder /uploads dilayani dari UPLOAD_DIR.
+   app.listen hanya jika require.main === module, dan akhiri dengan module.exports = app
+   (agar bisa di-deploy ke Vercel). Cetak alamat http://localhost:3000 saat menyala.
 2. routes/auth.js — SEMENTARA hanya route GET /lang/:code dan GET / yang me-render 'error'
    dengan title 'OK' dan message 'Aplikasi menyala' (route GET / ini nanti dihapus di tahap 5).
 3. views/partials/header.ejs dan views/partials/footer.ejs — navbar sesuai DESIGN.md: menu untuk
@@ -141,7 +146,9 @@ Login dengan email salah → pesan error. (Halaman sesudah login masih 404, itu 
 Lampirkan tambahan: `ROUTES.md`, `FEATURES.md`, isi `app.js`.
 
 ```
-TAHAP 5. Buat routes/public.js sesuai ROUTES.md: GET / (beranda: 4 statistik, top 5 ranking,
+TAHAP 5. Buat utils/pdf.js: require('pdfkit'), lalu PDFDocument.registerStdFonts dengan
+require('pdfkit/standard-fonts/Helvetica'), HelveticaBold, HelveticaOblique, dan export PDFDocument
+(supaya PDF tetap jalan di Vercel). Lalu buat routes/public.js sesuai ROUTES.md (PDF memakai utils/pdf.js): GET / (beranda: 4 statistik, top 5 ranking,
 6 prestasi verified terbaru), GET /search (filter q, category, level, prodi, year + pagination,
 hanya verified), GET /ranking (filter prodi, urutan jumlah verified lalu jumlah internasional,
 nasional, nama), GET /portfolio/:nim (QR code dengan qrcode.toDataURL ke alamat portofolio,
@@ -226,12 +233,16 @@ prestasi tampil di /portfolio/NIM. Ekspor Excel terunduh.
 Lampirkan tambahan: `DATABASE.md`, isi `database/db.js`.
 
 ```
-TAHAP 8. Buat database/seed.js: hapus database/portfolio.db dan semua isi folder uploads
-(kecuali .gitkeep), lalu require('./db') (admin dibuat otomatis), buat 5 mahasiswa
+TAHAP 8. Buat dua file:
+A. database/demo.js — export async function fillDemo(db) yang membuat 5 mahasiswa
 (sandi mahasiswa123, email nama@student.ac.id) beserta 15 prestasi dengan status campuran
 (verified, pending, rejected + catatan), 5 organisasi, 5 pelatihan. Setiap prestasi dan pelatihan
 diberi sertifikat PDF contoh yang dibuat dengan pdfkit. Buat juga notifikasi dan activity_logs
-yang sesuai. Akhiri dengan mencetak akun demo.
+yang sesuai. Sertifikat disimpan di UPLOAD_DIR, PDF memakai utils/pdf.js.
+B. database/seed.js — hapus DB_FILE dan semua isi UPLOAD_DIR (kecuali .gitkeep), lalu require('./db')
+(admin dibuat otomatis), panggil fillDemo(db), lalu cetak akun demo.
+C. Tunjukkan tambahan di app.js: jika IS_VERCEL dan tabel students kosong, jalankan fillDemo(db) dan buat
+middleware yang menunggu sampai selesai sebelum melayani request.
 ```
 **Titik Cek 8:** `npm run seed` lalu `npm start` → beranda berisi data, ranking terisi.
 

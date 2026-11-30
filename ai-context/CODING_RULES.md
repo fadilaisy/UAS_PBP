@@ -50,6 +50,12 @@ const newId = Number(r.lastInsertRowid);                                 // last
 - Error `LIMIT_FILE_SIZE` / `INVALID_FILE_TYPE` ditangani di error handler `app.js` (flash + redirect balik).
 - Yang disimpan di DB hanya **nama file**; file ada di `uploads/` dan dilayani di `/uploads/<nama>`.
 - Saat data dihapus/diganti, hapus juga filenya dengan `removeUpload(nama)`.
+- Lokasi folder upload **selalu** `UPLOAD_DIR` dari `config/paths.js`, jangan `path.join(__dirname, '..', 'uploads')`
+  (di Vercel hanya `/tmp` yang boleh ditulisi).
+
+## 4b. PDF
+- Pakai `const PDFDocument = require('../utils/pdf')`, **bukan** `require('pdfkit')` langsung, dan hanya font
+  Helvetica / Helvetica-Bold / Helvetica-Oblique (font lain harus didaftarkan dulu di `utils/pdf.js`).
 
 ## 5. Tampilan (EJS)
 - `<%= %>` untuk teks (otomatis aman/escape). `<%- %>` **hanya** untuk `include(...)`.
@@ -71,6 +77,8 @@ const newId = Number(r.lastInsertRowid);                                 // last
 | `req.query.page = 1` | `const query = { ...req.query }` |
 | `router.get('*', ...)` | 404 handler `app.use((req, res) => ...)` di akhir `app.js` (sudah ada) |
 | `import express from 'express'` | `const express = require('express')` |
+| `new DatabaseSync('database/portfolio.db')` di file lain | selalu `require('../database/db')` (lokasi file dari `config/paths.js`) |
+| `app.listen(...)` tanpa syarat | `if (require.main === module) app.listen(...)` + `module.exports = app` |
 | Menambah library baru untuk hal kecil | Pakai yang sudah ada di TECH_STACK.md |
 | Teks langsung di view | `t('bagian.kunci')` + tambah di `lang/id.json` **dan** `lang/en.json` |
 

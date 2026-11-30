@@ -32,7 +32,8 @@
 | Ekspor Excel | `routes/admin.js` `/admin/export/excel` (`exceljs`) | tombol di `admin/report.ejs` |
 | Laporan per prodi/periode | `routes/admin.js` `/admin/report` | `admin/report.ejs` |
 | Riwayat aktivitas | `utils/helpers.js` `logActivity`, `/admin/activity`, `/me/activity` | `partials/activity_table.ejs`, `partials/history.ejs` |
-| Data contoh | `database/seed.js` | - |
+| Data contoh | `database/demo.js` (isi), `database/seed.js` (perintah reset) | - |
+| Jalan di Vercel | `config/paths.js`, `utils/pdf.js`, akhir `app.js` | - |
 
 ## Akun demo (setelah `npm run seed`)
 Admin `admin@fst.ac.id` / `admin123` · Mahasiswa `budi|siti|andi|dewi|rizky@student.ac.id` / `mahasiswa123`.

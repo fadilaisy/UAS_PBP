@@ -28,6 +28,18 @@ Panduan lengkap ada di folder `docs/` (format DOCX dan PDF):
 Mau dibantu AI (ChatGPT/Gemini/Claude) untuk mengubah atau menambah fitur? Lampirkan file-file di folder
 `ai-context/` ke percakapan AI — mulai dari `ai-context/README.md`.
 
+## Deploy ke Vercel
+
+1. Login ke https://vercel.com dengan akun GitHub → **Add New… → Project** → pilih repo ini → **Deploy**.
+   Tidak perlu pengaturan tambahan; Vercel otomatis mendeteksi aplikasi Express (`app.js`).
+2. (Disarankan) di **Settings → Environment Variables** tambahkan `SESSION_SECRET` berisi teks acak panjang.
+
+> **Keterbatasan Vercel:** Vercel tidak punya penyimpanan file permanen. Aplikasi otomatis menyimpan database
+> dan file upload di folder sementara `/tmp`, lalu **mengisi data contoh** bila database kosong. Akibatnya data
+> baru (akun, prestasi, upload) **bisa hilang sewaktu-waktu** (misalnya setelah aplikasi tidak dibuka beberapa
+> menit atau setelah deploy ulang), dan login bisa ter-logout. Cocok untuk demo; untuk data permanen jalankan
+> di komputer sendiri atau hosting yang punya disk (mis. Railway/Render dengan volume).
+
 ## Akun demo (setelah `npm run seed`)
 
 | Peran     | Email                | Kata sandi     |
@@ -56,14 +68,19 @@ laporan cetak per program studi/periode.
 student-portfolio/
 ├── app.js                 # file utama: pengaturan Express & daftar route
 ├── package.json           # daftar library & perintah npm
-├── config/constants.js    # daftar prodi, kategori, tingkat, status
+├── config/
+│   ├── constants.js       # daftar prodi, kategori, tingkat, status
+│   └── paths.js           # lokasi database & uploads (lokal vs Vercel)
 ├── database/
 │   ├── schema.sql         # struktur tabel
 │   ├── db.js              # koneksi SQLite
-│   └── seed.js            # data contoh
+│   ├── demo.js            # isi data contoh (dipakai seed & Vercel)
+│   └── seed.js            # npm run seed: reset + data contoh
 ├── middleware/            # auth (hak akses), upload (multer), i18n (bahasa)
 ├── routes/                # auth, public, student (/me), admin (/admin)
-├── utils/helpers.js       # fungsi bantu: log aktivitas, notifikasi, pagination
+├── utils/
+│   ├── helpers.js         # fungsi bantu: log aktivitas, notifikasi, pagination
+│   └── pdf.js             # pdfkit + font (agar PDF jalan di Vercel)
 ├── lang/                  # teks bahasa Indonesia (id.json) & Inggris (en.json)
 ├── views/                 # halaman EJS
 ├── public/                # CSS, JavaScript, gambar

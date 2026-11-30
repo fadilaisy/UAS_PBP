@@ -11,14 +11,26 @@ const fs = require('fs');
 const path = require('path');
 
 const { DB_FILE } = require('../config/paths');
-const db = new DatabaseSync(DB_FILE);
-
-// Aktifkan foreign key supaya data terkait ikut terhapus (ON DELETE CASCADE)
-db.exec('PRAGMA foreign_keys = ON;');
-
-// Jalankan schema.sql untuk membuat tabel (kalau belum ada)
 const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
-db.exec(schema);
+
+// Membuka file database
+function open() {
+  const conn = new DatabaseSync(DB_FILE);
+  // Aktifkan foreign key supaya data terkait ikut terhapus (ON DELETE CASCADE)
+  conn.exec('PRAGMA foreign_keys = ON;');
+  // Jalankan schema.sql untuk membuat tabel (kalau belum ada)
+  conn.exec(schema);
+  return conn;
+}
+let conn = open();
+
+// Objek "db" yang dipakai di seluruh aplikasi.
+// reopen() dipakai utils/cloud.js setelah file database diganti versi terbaru.
+const db = {
+  prepare: (sql) => conn.prepare(sql),
+  exec: (sql) => conn.exec(sql),
+  reopen() { conn.close(); conn = open(); }
+};
 
 // Kalau belum ada akun admin sama sekali, buat akun admin bawaan
 // supaya aplikasi langsung bisa dipakai.

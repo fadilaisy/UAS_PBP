@@ -13,6 +13,7 @@ const crypto = require('crypto');
 const db = require('./database/db');
 const constants = require('./config/constants');
 const { UPLOAD_DIR, IS_VERCEL } = require('./config/paths');
+const cloud = require('./utils/cloud');
 const { i18n } = require('./middleware/i18n');
 
 const app = express();
@@ -29,6 +30,14 @@ app.set('views', path.join(__dirname, 'views'));
 // ---------- 2. File statis (CSS, JS, gambar, file upload) ----------
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(UPLOAD_DIR));
+// Di Vercel: file upload yang belum ada di server ini diambil dari Vercel Blob
+app.get('/uploads/:name', async (req, res, next) => {
+  if (!cloud.ENABLED) return next();
+  try {
+    if (await cloud.fetchUpload(req.params.name)) return res.sendFile(path.join(UPLOAD_DIR, path.basename(req.params.name)));
+  } catch (err) { console.error('Gagal mengambil file dari Blob:', err.message); }
+  next();
+});
 // Library grafik Chart.js diambil langsung dari node_modules (bisa offline)
 app.use('/vendor/chart.js', express.static(path.join(__dirname, 'node_modules/chart.js/dist/chart.umd.min.js')));
 
@@ -53,14 +62,47 @@ app.use(cookieSession({
   maxAge: 1000 * 60 * 60 * 8 // 8 jam
 }));
 
-// ---------- 4b. Data contoh otomatis di Vercel ----------
-// Di Vercel, database disimpan sementara di /tmp dan bisa kosong lagi
-// sewaktu-waktu. Kalau kosong, isi otomatis dengan data contoh.
-let demoReady = Promise.resolve();
-if (IS_VERCEL && db.prepare('SELECT COUNT(*) AS n FROM students').get().n === 0) {
-  demoReady = require('./database/demo')(db).catch((err) => console.error('Gagal mengisi data contoh:', err));
+// ---------- 4b. Khusus Vercel: data bersama & data contoh ----------
+// Di Vercel data disimpan di /tmp yang bisa kosong sewaktu-waktu dan tidak
+// dibagi antar-server. Kalau Vercel Blob terpasang (BLOB_READ_WRITE_TOKEN),
+// database & file upload disinkronkan lewat Blob (lihat utils/cloud.js).
+// Kalau database masih kosong, diisi otomatis dengan data contoh.
+let ready = Promise.resolve();
+if (IS_VERCEL || cloud.ENABLED) {
+  ready = (async () => {
+    if (cloud.ENABLED && (await cloud.pull()) !== 'missing') return;
+    if (db.prepare('SELECT COUNT(*) AS n FROM students').get().n === 0) {
+      await require('./database/demo')(db);
+      if (cloud.ENABLED) await cloud.push();
+    }
+  })().catch((err) => console.error('Gagal menyiapkan data:', err));
 }
-app.use((req, res, next) => { demoReady.then(() => next()); });
+app.use((req, res, next) => { ready.then(() => next()); });
+
+if (cloud.ENABLED) {
+  app.use(async (req, res, next) => {
+    // Satu request diproses satu per satu di server ini
+    const release = await cloud.lock();
+    let done = false;
+    const finish = () => { if (!done) { done = true; release(); } };
+    res.on('finish', finish);
+    res.on('close', finish);
+    // Ambil database terbaru sebelum memproses request
+    try { await cloud.pull(); } catch (err) { console.error('Gagal mengambil data dari Blob:', err.message); }
+    // Untuk request yang mengubah data (POST): simpan ke Blob SEBELUM jawaban dikirim
+    if (req.method === 'POST') {
+      for (const fn of ['redirect', 'render']) {
+        const original = res[fn].bind(res);
+        res[fn] = (...args) => {
+          cloud.push()
+            .catch((err) => console.error('Gagal menyimpan ke Blob:', err.message))
+            .finally(() => original(...args));
+        };
+      }
+    }
+    next();
+  });
+}
 
 // ---------- 5. Bahasa (Indonesia / Inggris) ----------
 app.use(i18n);

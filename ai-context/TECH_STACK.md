@@ -34,6 +34,11 @@ npm start       # jalankan di http://localhost:3000  (node --no-warnings app.js)
 `--no-warnings` dipakai untuk menyembunyikan "ExperimentalWarning: SQLite is an experimental feature".
 Port bisa diganti: `PORT=4000 npm start` (Mac/Linux) atau `set PORT=4000&& npm start` (CMD Windows, tanpa spasi sebelum &&).
 
+## Hosting
+- Lokal: `npm start` (data permanen di `database/portfolio.db` dan `uploads/`).
+- Vercel: tanpa konfigurasi (deteksi Express otomatis). Data di `/tmp` (sementara) + data contoh otomatis.
+  Opsional env `SESSION_SECRET`. Lihat ARCHITECTURE.md bagian Deploy ke Vercel.
+
 ## Yang TIDAK dipakai (jangan ditambahkan tanpa alasan)
 MySQL/XAMPP, Sequelize/Prisma/ORM, React/Vue, TypeScript, Bootstrap, jQuery, dotenv,
 connect-flash, method-override, cookie-parser, nodemon.

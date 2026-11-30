@@ -2,13 +2,14 @@
 
 > **Tujuan file ini:** Rancangan database: 9 tabel, nama dan tipe setiap kolom, relasi antar tabel, nilai yang diizinkan.
 >
-> **Menghasilkan / mengatur:** `database/schema.sql`, `database/db.js`, `database/seed.js`, dan semua query SQL di `routes/*.js`.
+> **Menghasilkan / mengatur:** `database/schema.sql`, `database/db.js`, `database/demo.js`, `database/seed.js`, dan semua query SQL di `routes/*.js`.
 >
 > **Dipakai di:** Tahap 1, 6A, 8
 >
 > **Kalau tidak dilampirkan:** Nama kolom berbeda-beda antar file sehingga muncul error "no such column".
 
-- Mesin: SQLite, file `database/portfolio.db`, dibuka di `database/db.js` dengan `node:sqlite`.
+- Mesin: SQLite, dibuka di `database/db.js` dengan `node:sqlite`. Lokasi file dari `config/paths.js`:
+  lokal `database/portfolio.db`, di Vercel `/tmp/student-portfolio/database/portfolio.db`.
 - Skema sumber kebenaran: `database/schema.sql` (dijalankan setiap start, `CREATE TABLE IF NOT EXISTS`).
 - Tanggal disimpan sebagai **teks** `YYYY-MM-DD`; waktu `datetime('now','localtime')` → `YYYY-MM-DD HH:MM:SS`.
 - Nilai kode (kategori, tingkat, status) disimpan dalam bahasa Indonesia huruf kecil; label tampil lewat `t()`.
